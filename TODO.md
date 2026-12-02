@@ -42,22 +42,22 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 ## Fase 2 – Servidor de hosting (VM Hosting, Debian)
 - [ ] `AW-U1` Instalar Apache2 y crear 2 virtual hosts **a mano**
 - [ ] `AW-U1` Páginas de error personalizadas (404, 500)
-- [ ] `SO` Usuarios y grupos por cliente; `chmod 750` en `/var/www/<dominio>`
+- [x] `SO` Usuarios y grupos por cliente; `chmod 750` en `/var/www/<dominio>`
 - [ ] `SO` Cuotas de disco por usuario
 - [ ] `SR-T5` SSH para administración con claves pública/privada
 - [ ] `SR-T5` SFTP enjaulado (chroot) para que cada cliente suba su web
 - [ ] `SR-T5` Captura Wireshark: contraseña visible con Telnet vs cifrada con SSH (justifica no usar FTP/Telnet)
 - [ ] `SR-T5` `AW-U1` HTTPS: crear CA propia con openssl, certificado por dominio (clave pública/privada, certificado digital)
 - [ ] `SR-T5` Documentar puertos abiertos con `ss -ltun` y servicios con `systemctl status`
-- [ ] `SO` Registro de clientes en `clientes.txt` con formato tipo `/etc/passwd` (`dominio:usuario:plan:fecha`)
+- [x] `SO` Registro de clientes en `clientes.txt` con formato tipo `/etc/passwd` (`dominio:usuario:plan:fecha`)
 
 ## Fase 3 – Automatización
 ### Shell script (`SO`)
-- [ ] `alta_cliente.sh dominio plan`: comprobar `$#`, `test -d`, `useradd`, `mkdir`, `chmod`
+- [x] `alta_cliente.sh dominio plan`: comprobar `$#`, `test -d`, `useradd`, `mkdir`, `chmod`
 - [ ] Generar el vhost desde plantilla con `sed 's/DOMINIO/…/g'` + `a2ensite` + `systemctl reload apache2`
 - [ ] Añadir registro DNS a la zona + subir serial + `rndc reload`
-- [ ] Añadir línea a `clientes.txt` con `>>`
-- [ ] `baja_cliente.sh` (deshace todo; pide confirmación con `read`)
+- [x] Añadir línea a `clientes.txt` con `>>`
+- [x] `baja_cliente.sh` (deshace todo; pide confirmación con `read`)
 - [ ] `suspender_cliente.sh` (vhost apunta a página "servicio suspendido")
 - [ ] `info_sistema.sh`: menú `case` con particiones (`df`), memoria, procesos (`ps`, `top`), `uptime`, versión (`uname -a`)
 - [ ] Listados con tuberías: clientes por plan (`cut -d: -f3 | sort | uniq`), nº de clientes (`wc -l`), buscar (`grep`)
@@ -85,7 +85,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `AW-U2` CSS externo (`estilos.css`): selectores de etiqueta, `.clase`, `#id`, `:hover`, unidades `rem`
 - [ ] `AW-U2` Responsive con media queries (probar en móvil)
 - [ ] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas
-- [ ] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
+- [x] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
 - [ ] `AW-U2` Página "servicio suspendido"
 - [ ] `PY` `AW-U2` Página `estado.html` generada por el monitor: tabla con el estado de cada web
 
