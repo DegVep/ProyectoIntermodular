@@ -40,8 +40,8 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `SR-T4` Pruebas con `nslookup`, `dig`, `host`, `ipconfig /flushdns`, `set debug` (TTL)
 
 ## Fase 2 – Servidor de hosting (VM Hosting, Debian)
-- [ ] `AW-U1` Instalar Apache2 y crear 2 virtual hosts **a mano**
-- [ ] `AW-U1` Páginas de error personalizadas (404, 500)
+- [x] `AW-U1` Instalar Apache2 y virtual hosts por cliente (`instalar_apache.sh`, plantilla `vhost.conf`)
+- [x] `AW-U1` Páginas de error personalizadas (403, 404, 500) con `ErrorDocument`
 - [x] `SO` Usuarios y grupos por cliente; `chmod 750` en `/var/www/<dominio>`
 - [x] `SO` Cuotas de disco por usuario: `espacio.sh` (límite por plan con `du`, sin el paquete quota)
 - [x] `SR-T5` SSH para administración con claves pública/privada
@@ -54,12 +54,12 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 ## Fase 3 – Automatización
 ### Shell script (`SO`)
 - [x] `alta_cliente.sh dominio plan`: comprobar `$#`, `test -d`, `useradd`, `mkdir`, `chmod`
-- [ ] Generar el vhost desde plantilla con `sed 's/DOMINIO/…/g'` + `a2ensite` + `systemctl reload apache2`
+- [x] Generar el vhost desde plantilla con `sed 's/DOMINIO/…/g'` + `a2ensite` + `systemctl reload apache2`
 - [ ] Añadir registro DNS a la zona + subir serial + `rndc reload`
 - [x] Añadir línea a `clientes.txt` con `>>`
 - [x] `baja_cliente.sh` (deshace todo; pide confirmación con `read`)
 - [x] `suspender_cliente.sh`: bloquea usuario (`usermod -L`) y quita lectura a Apache (`chmod 700`)
-- [ ] `AW-U1` Que el vhost de un cliente suspendido muestre la página "servicio suspendido"
+- [x] `AW-U1` Que el vhost de un cliente suspendido muestre la página "servicio suspendido"
 - [x] `info_sistema.sh`: menú `case` con particiones (`df`), memoria, procesos (`ps`, `top`), `uptime`, versión (`uname -a`)
 - [x] Listados con tuberías: clientes por plan (`cut -d: -f3 | sort | uniq`), nº de clientes (`wc -l`), buscar (`grep`)
 
@@ -87,7 +87,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `AW-U2` Responsive con media queries (probar en móvil)
 - [ ] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas
 - [x] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
-- [ ] `AW-U2` Página "servicio suspendido"
+- [x] `AW-U2` Página "servicio suspendido"
 - [ ] `PY` `AW-U2` Página `estado.html` generada por el monitor: tabla con el estado de cada web
 
 ## Fase 5 – Mantenimiento y copias de seguridad

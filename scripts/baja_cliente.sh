@@ -73,7 +73,14 @@ then
     rm -r $WEB/$dominio
 fi
 
-# PENDIENTE (Aplicaciones Web): borrar el virtual host de Apache
+# Virtual host de Apache
+if [ -f /etc/apache2/sites-available/$dominio.conf ]
+then
+    a2dissite -q $dominio
+    rm /etc/apache2/sites-available/$dominio.conf
+    systemctl reload apache2
+fi
+
 # PENDIENTE (Servicios en Red): borrar el registro DNS en BIND9
 
 # ---------- 4. Registro ----------

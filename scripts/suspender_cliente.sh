@@ -62,6 +62,7 @@ case $accion in
         usermod -L $usuario               # bloquea la contraseña: no puede entrar
         pkill -u $usuario                 # cierra las sesiones que tenga abiertas
         chmod 2700 $WEB/$dominio          # el grupo www-data (Apache) ya no puede leer
+        plantilla=vhost_suspendido.conf   # la web muestra "servicio suspendido"
         nuevo=suspendido
         ;;
     reactivar)
@@ -72,6 +73,7 @@ case $accion in
         fi
         usermod -U $usuario               # desbloquea la contraseña
         chmod 2750 $WEB/$dominio          # Apache vuelve a poder leer
+        plantilla=vhost.conf              # la web vuelve a ser la del cliente
         nuevo=activo
         ;;
     *)
@@ -80,7 +82,9 @@ case $accion in
         ;;
 esac
 
-# PENDIENTE (Aplicaciones Web): mostrar la página "servicio suspendido"
+# Virtual host de Apache: se genera de nuevo con la plantilla que toque
+sed "s/DOMINIO/$dominio/g" $BASE/plantillas/$plantilla > /etc/apache2/sites-available/$dominio.conf
+systemctl reload apache2
 
 # ---------- 3. Registro ----------
 

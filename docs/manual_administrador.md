@@ -15,6 +15,10 @@ Este manual explica cómo se administra el servidor de hosting de Dominia: dónd
 └── backups/      copias de seguridad (solo root: permisos 700)
 
 /var/www/<dominio>/   la web de cada cliente (también es su carpeta personal)
+/var/www/dominia/     páginas comunes: errores/ (403, 404, 500) y suspendido/
+
+/etc/apache2/sites-available/<dominio>.conf   virtual host de cada cliente
+/etc/apache2/conf-available/dominia.conf      configuración común de Apache
 ```
 
 ## 2. El registro de clientes
@@ -76,7 +80,8 @@ sudo ./alta_cliente.sh panaderia-lola.tfc basico
 1. Comprueba: root, número de argumentos, formato del dominio (`grep`), plan (`case`), que el cliente no exista.
 2. Crea el usuario (`useradd -g clientes -d /var/www/<dominio>`).
 3. Crea la carpeta, copia la plantilla cambiando `DOMINIO` por el dominio (`sed`), y aplica `chown` y `chmod 2750`.
-4. Añade la línea a `clientes.txt` (`>>`) y pide la contraseña del cliente (`passwd`).
+4. Crea su virtual host de Apache desde `plantillas/vhost.conf` (`sed`), lo activa (`a2ensite`), comprueba la configuración (`apache2ctl configtest`) y recarga Apache.
+5. Añade la línea a `clientes.txt` (`>>`) y pide la contraseña del cliente (`passwd`).
 
 ### baja_cliente.sh – dar de baja un cliente
 
@@ -84,7 +89,7 @@ sudo ./alta_cliente.sh panaderia-lola.tfc basico
 sudo ./baja_cliente.sh panaderia-lola.tfc
 ```
 
-Pide confirmación (`read`, s/n). Cierra los procesos del cliente (`pkill -u`), borra el usuario (`userdel`) y su carpeta (`rm -r`), y quita su línea del registro (`grep -v`). **No se puede deshacer**, salvo restaurando una copia.
+Pide confirmación (`read`, s/n). Cierra los procesos del cliente (`pkill -u`), borra el usuario (`userdel`) y su carpeta (`rm -r`), desactiva y borra su virtual host (`a2dissite`), y quita su línea del registro (`grep -v`). **No se puede deshacer**, salvo restaurando una copia.
 
 ### suspender_cliente.sh – suspender o reactivar
 
@@ -98,7 +103,31 @@ sudo ./suspender_cliente.sh panaderia-lola.tfc reactivar
 | Contraseña | `usermod -L` (bloqueada) | `usermod -U` |
 | Sesiones abiertas | `pkill -u` | – |
 | Carpeta web | `chmod 2700` | `chmod 2750` |
+| Virtual host | `vhost_suspendido.conf`: cualquier dirección muestra «Servicio suspendido» | `vhost.conf`: vuelve su web |
 | Registro | `suspendido` | `activo` |
+
+### instalar_apache.sh – preparar Apache
+
+```bash
+sudo apt install apache2
+sudo ./instalar_apache.sh
+```
+
+Se ejecuta una vez después de instalar Apache (y se puede repetir sin problema):
+
+1. Copia las páginas comunes a `/var/www/dominia`: errores 403, 404 y 500, y la página de servicio suspendido.
+2. Instala y activa la configuración común (`a2enconf dominia`):
+   - `ErrorDocument`: páginas de error propias para todas las webs;
+   - `Options -Indexes`: si falta `index.html` se ve un 403, no la lista de archivos;
+   - no se sirven archivos ocultos (`.bash_history`, `.profile`…), porque la carpeta web también es la carpeta personal del cliente.
+3. Crea el virtual host de cada cliente de `clientes.txt` (normal o suspendido según su estado).
+
+**Cómo funcionan los virtual hosts:** todas las webs están en la misma IP y el mismo puerto (80). El navegador manda en la petición HTTP el nombre que ha escrito (cabecera `Host`) y Apache busca el virtual host con ese `ServerName` o `ServerAlias` para saber qué carpeta servir. Se puede probar sin DNS indicando el nombre a mano:
+
+```bash
+curl -H "Host: floristeria-rosa.tfc" http://127.0.0.1/
+curl -I -H "Host: floristeria-rosa.tfc" http://127.0.0.1/noexiste.html   # HTTP/1.1 404 Not Found
+```
 
 ### info_sistema.sh – información del servidor
 
@@ -144,7 +173,7 @@ sudo ./monitor.sh bucle 30 &      # cada 30 segundos, en segundo plano
 tail -f /opt/dominia/logs/monitor.log   # ver el log en directo (Ctrl+C para salir)
 ```
 
-Para cada cliente comprueba que existe la carpeta, que `index.html` no está vacío (`test -s`), el propietario y los permisos (`stat`), según esté activo o suspendido. También avisa si el disco pasa del 80 % (`df`) y, cuando esté instalado, si Apache está parado.
+Para cada cliente comprueba que existe la carpeta, que `index.html` no está vacío (`test -s`), el propietario y los permisos (`stat`), según esté activo o suspendido. También avisa si el disco pasa del 80 % (`df`) y si Apache está parado (`systemctl is-active`).
 
 ### espacio.sh – espacio usado por plan
 
@@ -226,6 +255,8 @@ En el servidor:
 sudo mkdir -p /opt/dominia/{scripts,plantillas,datos,logs,backups}
 sudo cp -r ~/scripts ~/plantillas /opt/dominia/
 sudo chmod +x /opt/dominia/scripts/*.sh
+sudo apt install apache2
+sudo /opt/dominia/scripts/instalar_apache.sh
 ```
 
 Y lanzar las tareas programadas como se explica en el apartado 6.

@@ -106,10 +106,20 @@ chown -R $usuario:www-data $WEB/$dominio
 chmod 2750 $WEB/$dominio
 chmod 640 $WEB/$dominio/index.html
 
-# PENDIENTE (Aplicaciones Web): crear el virtual host de Apache
+# ---------- 4. Virtual host de Apache ----------
+
+sed "s/DOMINIO/$dominio/g" $BASE/plantillas/vhost.conf > /etc/apache2/sites-available/$dominio.conf
+a2ensite -q $dominio
+if apache2ctl configtest > /dev/null 2>&1
+then
+    systemctl reload apache2
+else
+    echo "Aviso: la configuración de Apache tiene fallos (apache2ctl configtest)."
+fi
+
 # PENDIENTE (Servicios en Red): añadir el registro DNS en BIND9
 
-# ---------- 4. Registro ----------
+# ---------- 5. Registro ----------
 
 echo "$dominio:$usuario:$plan:`date +%d-%m-%Y`:activo" >> $REGISTRO
 echo "`date '+%d-%m-%Y %H:%M:%S'` ALTA $dominio ($usuario, plan $plan)" >> $LOG
