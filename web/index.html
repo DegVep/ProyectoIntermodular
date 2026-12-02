@@ -10,6 +10,7 @@
     <title>Dominia - Alojamiento web con dominio propio</title>
     <link rel="stylesheet" href="css/estilos.css" />
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <script src="js/dominia.js" defer></script>
 </head>
 <body id="arriba">
 
@@ -20,7 +21,7 @@
     </header>
 
     <nav id="menu">
-        <a href="index.html">Inicio</a>
+        <a class="activo" href="index.html">Inicio</a>
         <a href="planes.html">Planes</a>
         <a href="contratar.html">Contratar</a>
         <a href="faq.html">Preguntas frecuentes</a>
@@ -36,37 +37,39 @@
                con tu propio dominio, copias de seguridad diarias y una conexión segura para subir tus archivos.</p>
             <p class="oferta">Oferta de lanzamiento: paga un año y te regalamos 2 meses.</p>
             <a class="boton" href="planes.html">Ver planes</a>
-            <a class="boton recomendado" href="contratar.html">Contratar ahora</a>
+            <a class="boton recomendado latido" href="contratar.html">Contratar ahora</a>
         </section>
 
         <section>
             <h2 id="incluye">Qué incluye</h2>
 
-            <article class="tarjeta">
-                <img src="img/dominio.svg" alt="" width="64" height="64" />
-                <h3>Tu propio dominio</h3>
-                <p>Elige un nombre como <em>panaderia-lola.tfc</em> y tu web estará disponible en
-                   <em>www.panaderia-lola.tfc</em> desde el primer momento.</p>
-            </article>
+            <div class="caracteristicas">
+                <article class="tarjeta elevable retraso1">
+                    <img src="img/dominio.svg" alt="" width="64" height="64" />
+                    <h3>Tu propio dominio</h3>
+                    <p>Elige un nombre como <em>panaderia-lola.tfc</em> y tu web estará disponible en
+                       <em>www.panaderia-lola.tfc</em> desde el primer momento.</p>
+                </article>
 
-            <article class="tarjeta">
-                <img src="img/copias.svg" alt="" width="64" height="64" />
-                <h3>Copias de seguridad diarias</h3>
-                <p>Cada noche guardamos una copia de tu web. Si borras algo por error, la recuperamos.
-                   Una copia completa cada semana y una incremental el resto de días.</p>
-            </article>
+                <article class="tarjeta elevable retraso2">
+                    <img src="img/copias.svg" alt="" width="64" height="64" />
+                    <h3>Copias de seguridad diarias</h3>
+                    <p>Cada noche guardamos una copia de tu web. Si borras algo por error, la recuperamos.
+                       Una copia completa cada semana y una incremental el resto de días.</p>
+                </article>
 
-            <article class="tarjeta">
-                <img src="img/escudo.svg" alt="" width="64" height="64" />
-                <h3>Seguridad</h3>
-                <p>Cada cliente tiene su propio espacio aislado: nadie más puede ver ni tocar tus archivos.
-                   Subes tu web por <abbr title="SSH File Transfer Protocol">SFTP</abbr>, con la conexión cifrada.</p>
-            </article>
+                <article class="tarjeta elevable retraso3">
+                    <img src="img/escudo.svg" alt="" width="64" height="64" />
+                    <h3>Seguridad</h3>
+                    <p>Cada cliente tiene su propio espacio aislado: nadie más puede ver ni tocar tus archivos.
+                       Subes tu web por <abbr title="SSH File Transfer Protocol">SFTP</abbr>, con la conexión cifrada.</p>
+                </article>
+            </div>
         </section>
 
-        <section>
+        <section class="revelar">
             <h2 id="como-funciona">Cómo funciona</h2>
-            <ol>
+            <ol class="tarjeta">
                 <li>Elige el <a href="planes.html">plan</a> que mejor se adapte a ti.</li>
                 <li>Rellena el <a href="contratar.html">formulario de contratación</a> con tu dominio.</li>
                 <li>Recibirás tus datos de acceso por correo electrónico.</li>
@@ -74,7 +77,7 @@
             </ol>
         </section>
 
-        <aside class="tarjeta">
+        <aside class="tarjeta elevable revelar">
             <h3>¿Sabías que...?</h3>
             <p>Todas las webs de Dominia comparten servidor, pero cada una tiene su propio
                <em>virtual host</em>: el servidor sabe qué web enseñarte por el nombre que escribes en el navegador.
@@ -82,7 +85,7 @@
                <a href="https://httpd.apache.org/" target="_blank">página oficial de Apache</a>.</p>
         </aside>
 
-        <section>
+        <section class="revelar">
             <h2 id="contacto">Contacto</h2>
             <p>¿Tienes dudas? Mira las <a href="faq.html">preguntas frecuentes</a> o escríbenos a
                <a href="mailto:info@dominia.tfc">info@dominia.tfc</a>.

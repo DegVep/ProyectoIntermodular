@@ -10,6 +10,7 @@
     <title>Planes y precios - Dominia</title>
     <link rel="stylesheet" href="css/estilos.css" />
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <script src="js/dominia.js" defer></script>
 </head>
 <body id="arriba">
 
@@ -21,7 +22,7 @@
 
     <nav id="menu">
         <a href="index.html">Inicio</a>
-        <a href="planes.html">Planes</a>
+        <a class="activo" href="planes.html">Planes</a>
         <a href="contratar.html">Contratar</a>
         <a href="faq.html">Preguntas frecuentes</a>
         <a href="mapa.html">Mapa del sitio</a>
@@ -49,25 +50,25 @@
                         <th rowspan="2">Precio</th>
                         <th>Mensual</th>
                         <td>3 &euro;</td>
-                        <td>7 &euro;</td>
+                        <td class="pro">7 &euro;</td>
                         <td>15 &euro;</td>
                     </tr>
                     <tr>
                         <th>Anual <span class="oferta">(2 meses gratis)</span></th>
                         <td>30 &euro;</td>
-                        <td>70 &euro;</td>
+                        <td class="pro">70 &euro;</td>
                         <td>150 &euro;</td>
                     </tr>
                     <tr>
                         <th colspan="2">Espacio en disco</th>
                         <td>100 MB</td>
-                        <td>500 MB</td>
+                        <td class="pro">500 MB</td>
                         <td>2 GB</td>
                     </tr>
                     <tr>
                         <th colspan="2">Soporte</th>
                         <td>Correo</td>
-                        <td>Correo (en 24 h)</td>
+                        <td class="pro">Correo (en 24 h)</td>
                         <td>Correo y teléfono</td>
                     </tr>
                     <tr>
@@ -77,7 +78,7 @@
                     <tr>
                         <td colspan="2"></td>
                         <td><a class="boton" href="contratar.html">Contratar</a></td>
-                        <td><a class="boton recomendado" href="contratar.html">Contratar</a></td>
+                        <td class="pro"><a class="boton recomendado latido" href="contratar.html">Contratar</a></td>
                         <td><a class="boton" href="contratar.html">Contratar</a></td>
                     </tr>
                 </tbody>
@@ -85,7 +86,7 @@
         </div>
         <p class="nota">Precios sin IVA. Se aplicará el 21 % de IVA en la factura.</p>
 
-        <section class="tarjeta">
+        <section class="tarjeta revelar">
             <h2>¿Cuánto espacio necesito?</h2>
             <ul>
                 <li><strong>Básico:</strong> una web sencilla de presentación con pocas fotos (una tienda de barrio, un currículum).</li>

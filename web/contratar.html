@@ -10,6 +10,7 @@
     <title>Contratar - Dominia</title>
     <link rel="stylesheet" href="css/estilos.css" />
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <script src="js/dominia.js" defer></script>
 </head>
 <body id="arriba">
 
@@ -22,7 +23,7 @@
     <nav id="menu">
         <a href="index.html">Inicio</a>
         <a href="planes.html">Planes</a>
-        <a href="contratar.html">Contratar</a>
+        <a class="activo" href="contratar.html">Contratar</a>
         <a href="faq.html">Preguntas frecuentes</a>
         <a href="mapa.html">Mapa del sitio</a>
     </nav>
@@ -35,7 +36,7 @@
 
         <!-- Sin programa en el servidor que procese los datos: el formulario lleva a la página de gracias.
              En un servicio real, action apuntaría a un programa (PHP, Python...) y la conexión iría por HTTPS. -->
-        <form class="tarjeta" action="gracias.html" method="post">
+        <form class="tarjeta" id="form-contratar" action="gracias.html" method="post">
 
             <h2>Tus datos</h2>
 
@@ -82,6 +83,13 @@
                     <option value="6">6 meses</option>
                     <option value="12" selected>12 meses (2 meses gratis)</option>
                 </select>
+            </div>
+
+            <!-- <output> muestra un resultado calculado; lo rellena js/dominia.js -->
+            <div class="campo tarjeta portada">
+                <span class="etiqueta">Precio total (IVA incluido)</span>
+                <output id="total" name="total" for="basico pro empresa meses">&mdash;</output>
+                <p class="nota" id="detalle-precio">Consulta los precios en la página de <a href="planes.html">planes</a>.</p>
             </div>
 
             <div class="campo">

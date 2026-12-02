@@ -85,6 +85,9 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] `AW-U2` Preguntas frecuentes con listas (`ul`, `ol`, `dl`) y `details`
 - [x] `AW-U2` CSS externo (`estilos.css`): selectores de etiqueta, `.clase`, `#id`, `:hover`, unidades `rem`
 - [x] `AW-U2` Adaptada al móvil sin media queries (no están en el temario): ancho máximo, tamaños en `rem`, tabla con desplazamiento; probada a 375 px
+- [x] Diseño mejorado: degradados, sombras, animaciones CSS (`transition`, `@keyframes`), servidor animado en SVG, menú con página activa
+- [x] JavaScript opcional (`js/dominia.js`, fuera del temario): secciones que aparecen al bajar y calculadora de precio con `<output>`; la web funciona sin él
+- [ ] Comprobar en un navegador a la vista el efecto de aparecer al bajar (no se pudo ver con el panel oculto)
 - [x] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas
 - [x] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
 - [x] `AW-U2` Página "servicio suspendido"

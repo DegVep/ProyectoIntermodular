@@ -1,22 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
-  <!-- Ilustración de la portada: servidor conectado a varias webs -->
+  <!-- Ilustración de la portada: servidor conectado a varias webs.
+       Animada con CSS: las luces parpadean y los datos circulan por los cables. -->
+  <style>
+    .cable { stroke: #0066cc; stroke-width: 3; stroke-dasharray: 6 5; animation: datos 1.2s linear infinite; }
+    .cable.salida { animation-direction: reverse; }
+    .led { animation: parpadeo 1.5s ease-in-out infinite; }
+    .led2 { animation-delay: 0.5s; }
+    .led3 { animation-delay: 1s; }
+    .web { fill: #ffffff; stroke: #0066cc; stroke-width: 3; }
+    .linea { fill: #99ccff; }
+    @keyframes datos { to { stroke-dashoffset: -22; } }
+    @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .cable, .led { animation: none; } }
+  </style>
+
+  <line class="cable" x1="110" y1="70" x2="50" y2="40"/>
+  <line class="cable" x1="110" y1="100" x2="40" y2="110"/>
+  <line class="cable" x1="110" y1="130" x2="55" y2="170"/>
+  <line class="cable salida" x1="190" y1="70" x2="250" y2="40"/>
+  <line class="cable salida" x1="190" y1="100" x2="260" y2="110"/>
+  <line class="cable salida" x1="190" y1="130" x2="245" y2="170"/>
+
   <rect x="110" y="40" width="80" height="120" rx="8" fill="#004c99"/>
   <rect x="120" y="55" width="60" height="14" rx="3" fill="#99ccff"/>
   <rect x="120" y="80" width="60" height="14" rx="3" fill="#99ccff"/>
   <rect x="120" y="105" width="60" height="14" rx="3" fill="#99ccff"/>
-  <circle cx="172" cy="62" r="3" fill="#16a34a"/>
-  <circle cx="172" cy="87" r="3" fill="#16a34a"/>
-  <circle cx="172" cy="112" r="3" fill="#16a34a"/>
-  <line x1="110" y1="70" x2="50" y2="40" stroke="#0066cc" stroke-width="3"/>
-  <line x1="110" y1="100" x2="40" y2="110" stroke="#0066cc" stroke-width="3"/>
-  <line x1="110" y1="130" x2="55" y2="170" stroke="#0066cc" stroke-width="3"/>
-  <line x1="190" y1="70" x2="250" y2="40" stroke="#0066cc" stroke-width="3"/>
-  <line x1="190" y1="100" x2="260" y2="110" stroke="#0066cc" stroke-width="3"/>
-  <line x1="190" y1="130" x2="245" y2="170" stroke="#0066cc" stroke-width="3"/>
-  <rect x="20" y="25" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
-  <rect x="12" y="95" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
-  <rect x="28" y="155" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
-  <rect x="230" y="25" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
-  <rect x="238" y="95" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
-  <rect x="222" y="155" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="125" y="135" width="50" height="4" rx="2" fill="#3d7cc0"/>
+  <rect x="125" y="143" width="50" height="4" rx="2" fill="#3d7cc0"/>
+  <circle class="led" cx="172" cy="62" r="3" fill="#16a34a"/>
+  <circle class="led led2" cx="172" cy="87" r="3" fill="#16a34a"/>
+  <circle class="led led3" cx="172" cy="112" r="3" fill="#16a34a"/>
+
+  <rect class="web" x="20" y="25" width="50" height="32" rx="4"/>
+  <rect class="linea" x="26" y="33" width="38" height="5" rx="2"/>
+  <rect class="web" x="12" y="95" width="50" height="32" rx="4"/>
+  <rect class="linea" x="18" y="103" width="30" height="5" rx="2"/>
+  <rect class="web" x="28" y="155" width="50" height="32" rx="4"/>
+  <rect class="linea" x="34" y="163" width="38" height="5" rx="2"/>
+  <rect class="web" x="230" y="25" width="50" height="32" rx="4"/>
+  <rect class="linea" x="236" y="33" width="26" height="5" rx="2"/>
+  <rect class="web" x="238" y="95" width="50" height="32" rx="4"/>
+  <rect class="linea" x="244" y="103" width="38" height="5" rx="2"/>
+  <rect class="web" x="222" y="155" width="50" height="32" rx="4"/>
+  <rect class="linea" x="228" y="163" width="32" height="5" rx="2"/>
 </svg>
