@@ -2,4 +2,3 @@
 # Los scripts se ejecutan en Debian: con saltos de línea de Windows (CRLF) fallan
 *.sh text eol=lf
 *.py text eol=lf
-*.cron text eol=lf

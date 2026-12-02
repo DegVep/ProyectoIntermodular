@@ -15,7 +15,6 @@ Este manual explica cómo se administra el servidor de hosting de Dominia: dónd
 └── backups/      copias de seguridad (solo root: permisos 700)
 
 /var/www/<dominio>/   la web de cada cliente (también es su carpeta personal)
-/etc/cron.d/dominia   tareas programadas
 ```
 
 ## 2. El registro de clientes
@@ -172,9 +171,9 @@ fg                               # traerlo al primer plano; Ctrl+Z lo para; bg l
 kill -15 <PID>                   # SIGTERM: terminar
 ```
 
-## 6. Tareas programadas (cron)
+## 6. Tareas programadas (tareas.sh)
 
-El archivo `/etc/cron.d/dominia` (copia de `config/dominia.cron` del repositorio) programa:
+No se usa `cron` porque no está en el temario. En su lugar, `tareas.sh` es un bucle (`while` + `sleep`) que mira la hora una vez por minuto (`date`) y lanza lo que toque (`case`):
 
 | Cuándo | Qué |
 |---|---|
@@ -183,14 +182,23 @@ El archivo `/etc/cron.d/dominia` (copia de `config/dominia.cron` del repositorio
 | Cada 5 minutos | `monitor.sh` |
 | Todos los días a las 8:00 | `espacio.sh` |
 
-Instalación:
+Se deja funcionando en segundo plano desde una sesión de root. `nohup` hace que siga funcionando aunque se cierre la sesión SSH:
 
 ```bash
-sudo cp dominia.cron /etc/cron.d/dominia
-sudo chmod 644 /etc/cron.d/dominia
+sudo -i
+nohup /opt/dominia/scripts/tareas.sh > /dev/null 2>&1 &
+ps -C tareas.sh            # comprobar que está en marcha (y ver su PID)
+kill <PID>                 # pararlo
 ```
 
-Para comprobar que se ejecuta: `tail /opt/dominia/logs/monitor.log` (una línea RESUMEN cada 5 minutos) o `journalctl -u cron`.
+Para probarlo sin esperar a la hora real, el modo `prueba` hace una sola revisión con la hora y el día que se le digan (día: 1 = lunes … 7 = domingo):
+
+```bash
+sudo ./tareas.sh prueba 03:00 7    # como si fuera domingo a las 3:00 → copia completa
+sudo ./tareas.sh prueba 10:05 3    # miércoles a las 10:05 → monitor
+```
+
+Limitación: al apagar el servidor el bucle se para y hay que volver a lanzarlo. Cada vez que arranca lo apunta en `dominia.log` (`TAREAS en marcha`).
 
 ## 7. Logs
 
@@ -209,7 +217,7 @@ grep ERROR /opt/dominia/logs/monitor.log
 Desde el PC (PowerShell, en la carpeta del proyecto):
 
 ```powershell
-scp -P 2222 -r scripts plantillas config diego@127.0.0.1:~
+scp -P 2222 -r scripts plantillas diego@127.0.0.1:~
 ```
 
 En el servidor:
@@ -218,5 +226,6 @@ En el servidor:
 sudo mkdir -p /opt/dominia/{scripts,plantillas,datos,logs,backups}
 sudo cp -r ~/scripts ~/plantillas /opt/dominia/
 sudo chmod +x /opt/dominia/scripts/*.sh
-sudo cp ~/config/dominia.cron /etc/cron.d/dominia
 ```
+
+Y lanzar las tareas programadas como se explica en el apartado 6.

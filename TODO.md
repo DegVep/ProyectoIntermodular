@@ -21,7 +21,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] Elegir TLD inventado: `.tfc`
 - [x] Licencia: CC BY-NC-SA 4.0 (`LICENSE.md`): «Proyecto Intermodular» de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
 - [ ] Cabecera de licencia en cada script (`# SPDX-License-Identifier: CC-BY-NC-SA-4.0`) y en el pie de la web
-- [ ] Preguntar al profesor: ¿Apache o Nginx? ¿se puede usar algo fuera del temario (Flask, cron)?
+- [ ] Preguntar al profesor: ¿Apache o Nginx? ¿se puede usar algo fuera del temario (Flask)? (cron: decidido no usarlo)
 
 ## Fase 1 – Red (VM Router, Debian) 
 - [ ] `SR-T2` Router Debian con 2 adaptadores: RedSMR (Red NAT de VirtualBox) + Red interna
@@ -95,7 +95,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] `SI` `SO` Copia **completa** semanal + **incremental** diaria (`tar` + `date +%Y%m%d` en el nombre)
 - [ ] `SI` Copias guardadas en otra VM (otra "ubicación"), enviadas por SSH (`scp`/`rsync`)
 - [x] `SO` Rotación: borrar copias de más de 7 días (`find -mtime +7 -exec rm {} \;`)
-- [x] `SO` Programar copias, monitor y espacio con cron (`config/dominia.cron` → `/etc/cron.d/dominia`)
+- [x] `SO` Programar copias, monitor y espacio sin cron (no está en el temario): `tareas.sh` con `while` + `sleep` + `date` + `case`, en segundo plano con `nohup ... &`
 - [x] `SO` Script de restauración y prueba real de restaurar
 - [x] `SO` Monitor (`monitor.sh`): comprobar cada web de `clientes.txt`, guardar log (`>>`), ver con `tail -f`, modo bucle en segundo plano (`kill -19/-18/-15`, `renice`)
 - [ ] `PY` Monitor: comprobar además que cada web responde por HTTP cuando esté Apache
