@@ -11,38 +11,76 @@
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
     <script src="js/dominia.js" defer></script>
 </head>
-<body>
+<body id="arriba">
 
     <header id="cabecera">
-        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
-        <span class="marca">Dominia</span>
-        <p>Tu web, tu dominio, nuestro servidor.</p>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+            <nav id="menu">
+                <a href="index.html">Inicio</a>
+                <a href="planes.html">Planes</a>
+                <a href="faq.html">Ayuda</a>
+                <a href="mapa.html">Mapa del sitio</a>
+                <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
+            </nav>
+        </div>
     </header>
 
-    <nav id="menu">
-        <a href="index.html">Inicio</a>
-        <a href="planes.html">Planes</a>
-        <a class="activo" href="contratar.html">Contratar</a>
-        <a href="faq.html">Preguntas frecuentes</a>
-        <a href="mapa.html">Mapa del sitio</a>
-    </nav>
-
-    <main class="container">
-        <section class="tarjeta portada">
-            <h1>¡Gracias por confiar en Dominia!</h1>
-            <p>Hemos recibido tu solicitud. En menos de 24 horas recibirás un correo con:</p>
-            <ul>
-                <li>la dirección de tu web,</li>
-                <li>tu usuario y los datos para conectarte por SFTP,</li>
-                <li>la factura del plan que has elegido.</li>
-            </ul>
-            <a class="boton" href="index.html">Volver al inicio</a>
+    <main>
+        <section class="seccion seccion-alterna">
+            <div class="container">
+                <div class="tarjeta exito aparece">
+                    <span class="icono"><img src="img/iconos/correcto.svg" alt="" width="24" height="24" /></span>
+                    <h1>¡Gracias por confiar en Dominia!</h1>
+                    <p>Hemos recibido tu solicitud. En menos de 24 horas recibirás un correo con:</p>
+                    <ol>
+                        <li>la dirección de tu web,</li>
+                        <li>tu usuario y los datos para conectarte por SFTP,</li>
+                        <li>la factura del plan que has elegido.</li>
+                    </ol>
+                    <div class="grupo-botones">
+                        <a class="boton" href="index.html">Volver al inicio</a>
+                        <a class="boton boton-gris" href="faq.html#subir">Cómo subir mi web</a>
+                    </div>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer id="pie">
-        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
-        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+        <div class="container">
+            <div class="pie-columnas">
+                <div>
+                    <a class="logo logo-claro" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+                    <p>Alojamiento web en servidores Linux con Apache. Tu web, tu dominio, nuestro servidor.</p>
+                </div>
+                <div>
+                    <h3>Servicio</h3>
+                    <ul>
+                        <li><a href="planes.html">Planes y precios</a></li>
+                        <li><a href="contratar.html">Contratar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@dominia.tfc">info@dominia.tfc</a></li>
+                        <li><a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pie-legal">&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
+               &middot; Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>
+               &middot; <a href="#arriba">Volver arriba</a></p>
+        </div>
     </footer>
 
 </body>

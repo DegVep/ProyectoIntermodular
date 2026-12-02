@@ -15,89 +15,251 @@
 <body id="arriba">
 
     <header id="cabecera">
-        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
-        <span class="marca">Dominia</span>
-        <p>Tu web, tu dominio, nuestro servidor.</p>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+            <nav id="menu">
+                <a class="activo" href="index.html">Inicio</a>
+                <a href="planes.html">Planes</a>
+                <a href="faq.html">Ayuda</a>
+                <a href="mapa.html">Mapa del sitio</a>
+                <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
+            </nav>
+        </div>
     </header>
 
-    <nav id="menu">
-        <a class="activo" href="index.html">Inicio</a>
-        <a href="planes.html">Planes</a>
-        <a href="contratar.html">Contratar</a>
-        <a href="faq.html">Preguntas frecuentes</a>
-        <a href="mapa.html">Mapa del sitio</a>
-    </nav>
+    <main>
 
-    <main class="container">
-
-        <section class="portada tarjeta">
-            <h1>Publica tu web en minutos</h1>
-            <img src="img/servidor.svg" alt="Un servidor conectado a varias páginas web" width="300" height="200" />
-            <p>En Dominia alojamos tu página web en nuestros servidores <strong>Linux</strong> con <strong>Apache</strong>,
-               con tu propio dominio, copias de seguridad diarias y una conexión segura para subir tus archivos.</p>
-            <p class="oferta">Oferta de lanzamiento: paga un año y te regalamos 2 meses.</p>
-            <a class="boton" href="planes.html">Ver planes</a>
-            <a class="boton recomendado latido" href="contratar.html">Contratar ahora</a>
-        </section>
-
-        <section>
-            <h2 id="incluye">Qué incluye</h2>
-
-            <div class="caracteristicas">
-                <article class="tarjeta elevable retraso1">
-                    <img src="img/dominio.svg" alt="" width="64" height="64" />
-                    <h3>Tu propio dominio</h3>
-                    <p>Elige un nombre como <em>panaderia-lola.tfc</em> y tu web estará disponible en
-                       <em>www.panaderia-lola.tfc</em> desde el primer momento.</p>
-                </article>
-
-                <article class="tarjeta elevable retraso2">
-                    <img src="img/copias.svg" alt="" width="64" height="64" />
-                    <h3>Copias de seguridad diarias</h3>
-                    <p>Cada noche guardamos una copia de tu web. Si borras algo por error, la recuperamos.
-                       Una copia completa cada semana y una incremental el resto de días.</p>
-                </article>
-
-                <article class="tarjeta elevable retraso3">
-                    <img src="img/escudo.svg" alt="" width="64" height="64" />
-                    <h3>Seguridad</h3>
-                    <p>Cada cliente tiene su propio espacio aislado: nadie más puede ver ni tocar tus archivos.
-                       Subes tu web por <abbr title="SSH File Transfer Protocol">SFTP</abbr>, con la conexión cifrada.</p>
-                </article>
+        <!-- Portada -->
+        <section class="heroe">
+            <div class="container dos-columnas">
+                <div class="aparece">
+                    <span class="etiqueta-heroe">Oferta de lanzamiento: paga un año y llévate 2 meses gratis</span>
+                    <h1>Tu web en Internet, <span>con tu propio dominio</span></h1>
+                    <p>Alojamos tu página en servidores <strong>Linux</strong> con <strong>Apache</strong>:
+                       espacio propio y aislado, copias de seguridad cada noche y subida segura de archivos.
+                       Tú te ocupas del contenido; nosotros, del servidor.</p>
+                    <div class="grupo-botones">
+                        <a class="boton boton-verde latido" href="contratar.html">Empezar ahora</a>
+                        <a class="boton boton-claro" href="planes.html">Ver planes</a>
+                    </div>
+                    <ul class="ventajas-heroe">
+                        <li>Desde 3 &euro;/mes</li>
+                        <li>Dominio .tfc incluido</li>
+                        <li>Copias diarias</li>
+                    </ul>
+                </div>
+                <div class="aparece retraso2">
+                    <img src="img/heroe.svg" alt="Una web publicada en el navegador y el servidor de Dominia que la aloja" width="520" height="420" />
+                </div>
             </div>
         </section>
 
-        <section class="revelar">
-            <h2 id="como-funciona">Cómo funciona</h2>
-            <ol class="tarjeta">
-                <li>Elige el <a href="planes.html">plan</a> que mejor se adapte a ti.</li>
-                <li>Rellena el <a href="contratar.html">formulario de contratación</a> con tu dominio.</li>
-                <li>Recibirás tus datos de acceso por correo electrónico.</li>
-                <li>Sube tus archivos por SFTP y tu web ya estará en Internet.</li>
-            </ol>
+        <!-- Datos reales del sistema (scripts de /opt/dominia) -->
+        <section class="cifras">
+            <div class="container rejilla">
+                <div><span class="cifra">5 min</span><span class="cifra-texto">entre cada revisión del servidor</span></div>
+                <div><span class="cifra">03:00</span><span class="cifra-texto">copia de seguridad de todas las webs</span></div>
+                <div><span class="cifra">7 días</span><span class="cifra-texto">de copias guardadas</span></div>
+                <div><span class="cifra">80 %</span><span class="cifra-texto">aviso antes de llenar tu espacio</span></div>
+            </div>
         </section>
 
-        <aside class="tarjeta elevable revelar">
-            <h3>¿Sabías que...?</h3>
-            <p>Todas las webs de Dominia comparten servidor, pero cada una tiene su propio
-               <em>virtual host</em>: el servidor sabe qué web enseñarte por el nombre que escribes en el navegador.
-               Puedes leer más sobre el servidor web que usamos en la
-               <a href="https://httpd.apache.org/" target="_blank">página oficial de Apache</a>.</p>
-        </aside>
+        <!-- Qué incluye -->
+        <section class="seccion" id="incluye">
+            <div class="container">
+                <div class="titulo-seccion">
+                    <span class="antetitulo">Qué incluye</span>
+                    <h2>Todo lo que tu web necesita para estar en Internet</h2>
+                    <p>Cada plan viene listo para usar desde el primer día, sin instalar nada.</p>
+                </div>
 
-        <section class="revelar">
-            <h2 id="contacto">Contacto</h2>
-            <p>¿Tienes dudas? Mira las <a href="faq.html">preguntas frecuentes</a> o escríbenos a
-               <a href="mailto:info@dominia.tfc">info@dominia.tfc</a>.
-               Para incidencias técnicas: <a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a>.</p>
+                <div class="rejilla">
+                    <article class="tarjeta elevable aparece retraso1">
+                        <span class="icono"><img src="img/iconos/dominio.svg" alt="" width="24" height="24" /></span>
+                        <h3>Tu propio dominio</h3>
+                        <p>Elige un nombre como <em>panaderia-lola.tfc</em> y tu web estará en
+                           <em>www.panaderia-lola.tfc</em> desde el primer momento.</p>
+                    </article>
+                    <article class="tarjeta elevable aparece retraso2">
+                        <span class="icono"><img src="img/iconos/copias.svg" alt="" width="24" height="24" /></span>
+                        <h3>Copias de seguridad diarias</h3>
+                        <p>Una copia completa cada domingo y una incremental el resto de días.
+                           Si borras algo por error, lo recuperamos.</p>
+                    </article>
+                    <article class="tarjeta elevable aparece retraso3">
+                        <span class="icono"><img src="img/iconos/seguridad.svg" alt="" width="24" height="24" /></span>
+                        <h3>Espacio aislado</h3>
+                        <p>Cada cliente tiene su propio usuario y su propia carpeta en el servidor:
+                           nadie más puede ver ni tocar tus archivos.</p>
+                    </article>
+                </div>
+                <div class="rejilla revelar separado">
+                    <article class="tarjeta elevable">
+                        <span class="icono"><img src="img/iconos/sftp.svg" alt="" width="24" height="24" /></span>
+                        <h3>Subida segura por SFTP</h3>
+                        <p>Subes tu web por <abbr title="SSH File Transfer Protocol">SFTP</abbr>:
+                           la contraseña y los archivos viajan cifrados.</p>
+                    </article>
+                    <article class="tarjeta elevable">
+                        <span class="icono"><img src="img/iconos/monitor.svg" alt="" width="24" height="24" /></span>
+                        <h3>Vigilancia continua</h3>
+                        <p>Revisamos el servidor web, el disco y los permisos cada 5 minutos.
+                           Si algo falla, nos enteramos antes que tú.</p>
+                    </article>
+                    <article class="tarjeta elevable">
+                        <span class="icono"><img src="img/iconos/soporte.svg" alt="" width="24" height="24" /></span>
+                        <h3>Soporte cercano</h3>
+                        <p>Te atendemos por correo en todos los planes, y también por teléfono
+                           en el plan Empresa.</p>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <p class="arriba"><a href="#arriba">Volver arriba</a></p>
+        <!-- Cómo funciona -->
+        <section class="seccion seccion-alterna" id="como-funciona">
+            <div class="container">
+                <div class="titulo-seccion">
+                    <span class="antetitulo">Cómo funciona</span>
+                    <h2>Tu web publicada en cuatro pasos</h2>
+                </div>
+                <ol class="pasos rejilla revelar">
+                    <li class="tarjeta">
+                        <h3>Elige tu plan</h3>
+                        <p>Compara los <a href="planes.html">planes</a> y quédate con el que se ajuste a tu web.</p>
+                    </li>
+                    <li class="tarjeta">
+                        <h3>Rellena el formulario</h3>
+                        <p>Indica tu dominio en el <a href="contratar.html">formulario de contratación</a>.</p>
+                    </li>
+                    <li class="tarjeta">
+                        <h3>Recibe tus datos</h3>
+                        <p>Te enviamos por correo tu usuario y los datos de conexión.</p>
+                    </li>
+                    <li class="tarjeta">
+                        <h3>Sube tus archivos</h3>
+                        <p>Conéctate por SFTP, sube tu <code>index.html</code> y tu web ya está en Internet.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Planes -->
+        <section class="seccion" id="planes">
+            <div class="container">
+                <div class="titulo-seccion">
+                    <span class="antetitulo">Planes</span>
+                    <h2>Precios claros, sin sorpresas</h2>
+                    <p>Todos los planes incluyen dominio, SFTP y copias diarias. Solo cambia el espacio y el soporte.</p>
+                </div>
+                <div class="rejilla revelar">
+                    <article class="tarjeta plan">
+                        <h3>Básico</h3>
+                        <p>Para una web de presentación sencilla.</p>
+                        <p class="precio">3 &euro;<small> /mes</small></p>
+                        <ul>
+                            <li>100 MB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Soporte por correo</li>
+                        </ul>
+                        <a class="boton boton-gris ancho-completo" href="contratar.html">Elegir Básico</a>
+                    </article>
+                    <article class="tarjeta plan plan-destacado">
+                        <span class="distintivo">Recomendado</span>
+                        <h3>Pro</h3>
+                        <p>Para webs con muchas páginas e imágenes.</p>
+                        <p class="precio">7 &euro;<small> /mes</small></p>
+                        <ul>
+                            <li>500 MB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Soporte por correo en 24 h</li>
+                        </ul>
+                        <a class="boton ancho-completo" href="contratar.html">Elegir Pro</a>
+                    </article>
+                    <article class="tarjeta plan">
+                        <h3>Empresa</h3>
+                        <p>Para catálogos, vídeos y documentos.</p>
+                        <p class="precio">15 &euro;<small> /mes</small></p>
+                        <ul>
+                            <li>2 GB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Soporte por correo y teléfono</li>
+                        </ul>
+                        <a class="boton boton-gris ancho-completo" href="contratar.html">Elegir Empresa</a>
+                    </article>
+                </div>
+                <p class="centrado nota separado">Precios sin IVA.
+                   <a href="planes.html">Ver la comparativa completa de planes</a>.</p>
+            </div>
+        </section>
+
+        <!-- Tecnología -->
+        <section class="seccion seccion-alterna banda-tecnologia">
+            <div class="container revelar">
+                <span class="antetitulo">Tecnología</span>
+                <h2>Software libre, probado y estable</h2>
+                <p>Todas las webs comparten servidor, pero cada una tiene su propio <em>virtual host</em>:
+                   el servidor sabe qué web enseñarte por el nombre que escribes en el navegador.
+                   Más información en la <a href="https://httpd.apache.org/" target="_blank">página oficial de Apache</a>.</p>
+                <div class="insignias">
+                    <span class="insignia">Debian GNU/Linux</span>
+                    <span class="insignia">Apache HTTP Server</span>
+                    <span class="insignia">OpenSSH (SFTP)</span>
+                    <span class="insignia">Bash</span>
+                    <span class="insignia">Copias tar.gz</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="banda-llamada" id="contacto">
+            <div class="container revelar">
+                <h2>¿Listo para publicar tu web?</h2>
+                <p>¿Tienes dudas? Escríbenos a <a href="mailto:info@dominia.tfc">info@dominia.tfc</a>.
+                   Para incidencias técnicas: <a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a>.</p>
+                <div class="grupo-botones">
+                    <a class="boton boton-verde" href="contratar.html">Contratar ahora</a>
+                    <a class="boton boton-claro" href="faq.html">Preguntas frecuentes</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer id="pie">
-        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
-        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+        <div class="container">
+            <div class="pie-columnas">
+                <div>
+                    <a class="logo logo-claro" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+                    <p>Alojamiento web en servidores Linux con Apache. Tu web, tu dominio, nuestro servidor.</p>
+                </div>
+                <div>
+                    <h3>Servicio</h3>
+                    <ul>
+                        <li><a href="planes.html">Planes y precios</a></li>
+                        <li><a href="contratar.html">Contratar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@dominia.tfc">info@dominia.tfc</a></li>
+                        <li><a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pie-legal">&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
+               &middot; Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>
+               &middot; <a href="#arriba">Volver arriba</a></p>
+        </div>
     </footer>
 
 </body>

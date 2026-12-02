@@ -15,114 +15,182 @@
 <body id="arriba">
 
     <header id="cabecera">
-        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
-        <span class="marca">Dominia</span>
-        <p>Tu web, tu dominio, nuestro servidor.</p>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+            <nav id="menu">
+                <a href="index.html">Inicio</a>
+                <a href="planes.html">Planes</a>
+                <a href="faq.html">Ayuda</a>
+                <a href="mapa.html">Mapa del sitio</a>
+                <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
+            </nav>
+        </div>
     </header>
 
-    <nav id="menu">
-        <a href="index.html">Inicio</a>
-        <a href="planes.html">Planes</a>
-        <a class="activo" href="contratar.html">Contratar</a>
-        <a href="faq.html">Preguntas frecuentes</a>
-        <a href="mapa.html">Mapa del sitio</a>
-    </nav>
+    <main>
 
-    <main class="container">
-
-        <h1>Contratar</h1>
-        <p>Rellena el formulario y te enviaremos los datos de acceso a tu correo.
-           Los campos marcados con * son obligatorios.</p>
-
-        <!-- Sin programa en el servidor que procese los datos: el formulario lleva a la página de gracias.
-             En un servicio real, action apuntaría a un programa (PHP, Python...) y la conexión iría por HTTPS. -->
-        <form class="tarjeta" id="form-contratar" action="gracias.html" method="post">
-
-            <h2>Tus datos</h2>
-
-            <div class="campo">
-                <label for="nombre">Nombre y apellidos *</label>
-                <input type="text" id="nombre" name="nombre" required placeholder="Lola García Pérez" autofocus />
+        <section class="cabecera-pagina">
+            <div class="container">
+                <p class="migas"><a href="index.html">Inicio</a> / Contratar</p>
+                <h1>Contrata tu alojamiento</h1>
+                <p>Rellena el formulario y te enviaremos los datos de acceso a tu correo.
+                   Los campos marcados con * son obligatorios.</p>
             </div>
+        </section>
 
-            <div class="campo">
-                <label for="email">Correo electrónico *</label>
-                <input type="email" id="email" name="email" required placeholder="lola@ejemplo.com" />
+        <section class="seccion">
+            <div class="container formulario">
+
+                <!-- Sin programa en el servidor que procese los datos: el formulario lleva a la página de gracias.
+                     En un servicio real, action apuntaría a un programa (PHP, Python...) y la conexión iría por HTTPS. -->
+                <form class="tarjeta" id="form-contratar" action="gracias.html" method="post">
+
+                    <div class="bloque-formulario">
+                        <h2>1. Tus datos</h2>
+
+                        <div class="campo">
+                            <label for="nombre">Nombre y apellidos *</label>
+                            <input type="text" id="nombre" name="nombre" required placeholder="Lola García Pérez" autofocus />
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" name="email" required placeholder="lola@ejemplo.com" />
+                        </div>
+
+                        <div class="campo">
+                            <label for="clave">Contraseña para tu cuenta *</label>
+                            <input type="password" id="clave" name="clave" required minlength="8" placeholder="Mínimo 8 caracteres" />
+                            <p class="nota">Usa al menos 8 caracteres, con mayúsculas, minúsculas y números.</p>
+                        </div>
+                    </div>
+
+                    <div class="bloque-formulario">
+                        <h2>2. Tu web</h2>
+
+                        <div class="campo">
+                            <label for="dominio">Dominio *</label>
+                            <input type="text" id="dominio" name="dominio" required placeholder="panaderia-lola"
+                                   pattern="[a-z0-9][a-z0-9\-]*[a-z0-9]" title="Solo minúsculas, números y guiones (sin guion al principio ni al final)" />
+                            <p class="nota">Tu web será <strong>www.<em>dominio</em>.tfc</strong>. Solo minúsculas, números y guiones.</p>
+                        </div>
+
+                        <fieldset>
+                            <legend>Plan *</legend>
+                            <div class="opciones-plan">
+                                <label class="opcion-plan" for="basico">
+                                    <input type="radio" id="basico" name="plan" value="basico" required />
+                                    <strong>Básico</strong>
+                                    <span>3 &euro;/mes &middot; 100 MB</span>
+                                </label>
+                                <label class="opcion-plan" for="pro">
+                                    <input type="radio" id="pro" name="plan" value="pro" checked />
+                                    <strong>Pro <span class="oferta">recomendado</span></strong>
+                                    <span>7 &euro;/mes &middot; 500 MB</span>
+                                </label>
+                                <label class="opcion-plan" for="empresa">
+                                    <input type="radio" id="empresa" name="plan" value="empresa" />
+                                    <strong>Empresa</strong>
+                                    <span>15 &euro;/mes &middot; 2 GB</span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <div class="campo">
+                            <label for="meses">Duración *</label>
+                            <select id="meses" name="meses" required>
+                                <option value="1">1 mes</option>
+                                <option value="3">3 meses</option>
+                                <option value="6">6 meses</option>
+                                <option value="12" selected>12 meses (2 meses gratis)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bloque-formulario">
+                        <h2>3. Para terminar</h2>
+
+                        <div class="campo">
+                            <label for="conocido">¿Cómo nos has conocido?</label>
+                            <input type="text" id="conocido" name="conocido" list="opciones-conocido" placeholder="Escribe o elige una opción" />
+                            <datalist id="opciones-conocido">
+                                <option value="Buscador de Internet"></option>
+                                <option value="Redes sociales"></option>
+                                <option value="Me lo recomendó alguien"></option>
+                                <option value="Publicidad"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="campo">
+                            <label for="comentarios">Comentarios</label>
+                            <textarea id="comentarios" name="comentarios" rows="4" placeholder="¿Algo que debamos saber?"></textarea>
+                        </div>
+
+                        <label class="casilla" for="condiciones">
+                            <input type="checkbox" id="condiciones" name="condiciones" value="si" required />
+                            Acepto las condiciones del servicio y la política de privacidad *
+                        </label>
+                    </div>
+
+                    <div class="grupo-botones">
+                        <input class="boton boton-verde" type="submit" value="Contratar" />
+                        <input class="boton boton-gris" type="reset" value="Borrar formulario" />
+                    </div>
+                </form>
+
+                <aside class="tarjeta resumen">
+                    <h2>Resumen del pedido</h2>
+                    <!-- <output> muestra un resultado calculado; lo rellena js/dominia.js -->
+                    <span class="nota">Precio total (IVA incluido)</span>
+                    <output id="total" name="total" form="form-contratar" for="basico pro empresa meses">&mdash;</output>
+                    <p class="nota" id="detalle-precio">Consulta los precios en la página de <a href="planes.html">planes</a>.</p>
+                    <ul>
+                        <li>Dominio .tfc incluido</li>
+                        <li>Acceso SFTP cifrado</li>
+                        <li>Copias de seguridad diarias</li>
+                        <li>Datos de acceso en menos de 24 h</li>
+                    </ul>
+                </aside>
+
             </div>
+        </section>
 
-            <div class="campo">
-                <label for="clave">Contraseña para tu cuenta *</label>
-                <input type="password" id="clave" name="clave" required minlength="8" placeholder="Mínimo 8 caracteres" />
-                <p class="nota">Usa al menos 8 caracteres, con mayúsculas, minúsculas y números.</p>
-            </div>
-
-            <h2>Tu web</h2>
-
-            <div class="campo">
-                <label for="dominio">Dominio *</label>
-                <input type="text" id="dominio" name="dominio" required placeholder="panaderia-lola"
-                       pattern="[a-z0-9][a-z0-9\-]*[a-z0-9]" title="Solo minúsculas, números y guiones (sin guion al principio ni al final)" />
-                <p class="nota">Tu web será <strong>www.<em>dominio</em>.tfc</strong>. Solo minúsculas, números y guiones.</p>
-            </div>
-
-            <div class="campo">
-                <span class="etiqueta">Plan *</span><br />
-                <input type="radio" id="basico" name="plan" value="basico" required />
-                <label for="basico">Básico (3 &euro;/mes)</label><br />
-                <input type="radio" id="pro" name="plan" value="pro" checked />
-                <label for="pro">Pro (7 &euro;/mes) <span class="oferta">recomendado</span></label><br />
-                <input type="radio" id="empresa" name="plan" value="empresa" />
-                <label for="empresa">Empresa (15 &euro;/mes)</label>
-            </div>
-
-            <div class="campo">
-                <label for="meses">Duración *</label>
-                <select id="meses" name="meses" required>
-                    <option value="1">1 mes</option>
-                    <option value="3">3 meses</option>
-                    <option value="6">6 meses</option>
-                    <option value="12" selected>12 meses (2 meses gratis)</option>
-                </select>
-            </div>
-
-            <!-- <output> muestra un resultado calculado; lo rellena js/dominia.js -->
-            <div class="campo tarjeta portada">
-                <span class="etiqueta">Precio total (IVA incluido)</span>
-                <output id="total" name="total" for="basico pro empresa meses">&mdash;</output>
-                <p class="nota" id="detalle-precio">Consulta los precios en la página de <a href="planes.html">planes</a>.</p>
-            </div>
-
-            <div class="campo">
-                <label for="conocido">¿Cómo nos has conocido?</label>
-                <input type="text" id="conocido" name="conocido" list="opciones-conocido" placeholder="Escribe o elige una opción" />
-                <datalist id="opciones-conocido">
-                    <option value="Buscador de Internet"></option>
-                    <option value="Redes sociales"></option>
-                    <option value="Me lo recomendó alguien"></option>
-                    <option value="Publicidad"></option>
-                </datalist>
-            </div>
-
-            <div class="campo">
-                <label for="comentarios">Comentarios</label>
-                <textarea id="comentarios" name="comentarios" rows="4" placeholder="¿Algo que debamos saber?"></textarea>
-            </div>
-
-            <div class="campo">
-                <input type="checkbox" id="condiciones" name="condiciones" value="si" required />
-                <label for="condiciones">Acepto las condiciones del servicio y la política de privacidad *</label>
-            </div>
-
-            <input class="boton recomendado" type="submit" value="Contratar" />
-            <input class="boton boton-secundario" type="reset" value="Borrar formulario" />
-        </form>
-
-        <p class="arriba"><a href="#arriba">Volver arriba</a></p>
     </main>
 
     <footer id="pie">
-        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
-        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+        <div class="container">
+            <div class="pie-columnas">
+                <div>
+                    <a class="logo logo-claro" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+                    <p>Alojamiento web en servidores Linux con Apache. Tu web, tu dominio, nuestro servidor.</p>
+                </div>
+                <div>
+                    <h3>Servicio</h3>
+                    <ul>
+                        <li><a href="planes.html">Planes y precios</a></li>
+                        <li><a href="contratar.html">Contratar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@dominia.tfc">info@dominia.tfc</a></li>
+                        <li><a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pie-legal">&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
+               &middot; Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>
+               &middot; <a href="#arriba">Volver arriba</a></p>
+        </div>
     </footer>
 
 </body>

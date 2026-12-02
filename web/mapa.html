@@ -12,54 +12,102 @@
     <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
     <script src="js/dominia.js" defer></script>
 </head>
-<body>
+<body id="arriba">
 
     <header id="cabecera">
-        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
-        <span class="marca">Dominia</span>
-        <p>Tu web, tu dominio, nuestro servidor.</p>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+            <nav id="menu">
+                <a href="index.html">Inicio</a>
+                <a href="planes.html">Planes</a>
+                <a href="faq.html">Ayuda</a>
+                <a class="activo" href="mapa.html">Mapa del sitio</a>
+                <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
+            </nav>
+        </div>
     </header>
 
-    <nav id="menu">
-        <a href="index.html">Inicio</a>
-        <a href="planes.html">Planes</a>
-        <a href="contratar.html">Contratar</a>
-        <a href="faq.html">Preguntas frecuentes</a>
-        <a class="activo" href="mapa.html">Mapa del sitio</a>
-    </nav>
+    <main>
 
-    <main class="container">
-        <h1>Mapa del sitio</h1>
-        <section class="tarjeta">
-            <ul>
-                <li><a href="index.html">Inicio</a>
-                    <ul>
-                        <li><a href="index.html#incluye">Qué incluye</a></li>
-                        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
-                        <li><a href="index.html#contacto">Contacto</a></li>
-                    </ul>
-                </li>
-                <li><a href="planes.html">Planes y precios</a></li>
-                <li><a href="contratar.html">Contratar</a>
-                    <ul>
-                        <li><a href="gracias.html">Solicitud recibida</a></li>
-                    </ul>
-                </li>
-                <li><a href="faq.html">Preguntas frecuentes</a>
-                    <ul>
-                        <li><a href="faq.html#generales">Preguntas generales</a></li>
-                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
-                        <li><a href="faq.html#glosario">Glosario</a></li>
-                    </ul>
-                </li>
-                <li><a href="mapa.html">Mapa del sitio</a></li>
-            </ul>
+        <section class="cabecera-pagina">
+            <div class="container">
+                <p class="migas"><a href="index.html">Inicio</a> / Mapa del sitio</p>
+                <h1>Mapa del sitio</h1>
+                <p>Todas las páginas y secciones de la web de Dominia.</p>
+            </div>
         </section>
+
+        <section class="seccion">
+            <div class="container estrecho">
+                <div class="tarjeta aparece">
+                    <ul class="lista-mapa">
+                        <li><a href="index.html">Inicio</a>
+                            <ul>
+                                <li><a href="index.html#incluye">Qué incluye</a></li>
+                                <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+                                <li><a href="index.html#planes">Planes</a></li>
+                                <li><a href="index.html#contacto">Contacto</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="planes.html">Planes y precios</a>
+                            <ul>
+                                <li><a href="planes.html#comparativa">Comparativa de planes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="contratar.html">Contratar</a>
+                            <ul>
+                                <li><a href="gracias.html">Solicitud recibida</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="faq.html">Preguntas frecuentes</a>
+                            <ul>
+                                <li><a href="faq.html#generales">Preguntas generales</a></li>
+                                <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                                <li><a href="faq.html#glosario">Glosario</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer id="pie">
-        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
-        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+        <div class="container">
+            <div class="pie-columnas">
+                <div>
+                    <a class="logo logo-claro" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+                    <p>Alojamiento web en servidores Linux con Apache. Tu web, tu dominio, nuestro servidor.</p>
+                </div>
+                <div>
+                    <h3>Servicio</h3>
+                    <ul>
+                        <li><a href="planes.html">Planes y precios</a></li>
+                        <li><a href="contratar.html">Contratar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@dominia.tfc">info@dominia.tfc</a></li>
+                        <li><a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pie-legal">&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
+               &middot; Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>
+               &middot; <a href="#arriba">Volver arriba</a></p>
+        </div>
     </footer>
 
 </body>

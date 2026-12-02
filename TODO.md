@@ -84,8 +84,8 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] `AW-U2` Atributos HTML5: `required`, `placeholder`, `autofocus`
 - [x] `AW-U2` Preguntas frecuentes con listas (`ul`, `ol`, `dl`) y `details`
 - [x] `AW-U2` CSS externo (`estilos.css`): selectores de etiqueta, `.clase`, `#id`, `:hover`, unidades `rem`
-- [x] `AW-U2` Adaptada al móvil sin media queries (no están en el temario): ancho máximo, tamaños en `rem`, tabla con desplazamiento; probada a 375 px
-- [x] Diseño mejorado: degradados, sombras, animaciones CSS (`transition`, `@keyframes`), servidor animado en SVG, menú con página activa
+- [x] `AW-U2` Adaptada al móvil: ancho máximo, tamaños en `rem`, flexbox, tabla con desplazamiento y una sola media query (fuera del temario) para la barra del menú; probada a 375 px
+- [x] Diseño profesional: barra superior fija, portada en dos columnas con ilustración SVG animada, cifras reales del sistema, iconos de línea propios, tarjetas de planes con el recomendado destacado, formulario en dos columnas con resumen, acordeón de preguntas y pie en columnas
 - [x] JavaScript opcional (`js/dominia.js`, fuera del temario): secciones que aparecen al bajar y calculadora de precio con `<output>`; la web funciona sin él
 - [x] Comprobar en un navegador a la vista el efecto de aparecer al bajar
 - [x] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas

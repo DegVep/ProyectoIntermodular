@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420">
+  <!-- Ilustración de la portada: una web publicada en el navegador y el servidor que la aloja -->
+  <style>
+    .led { animation: parpadeo 1.6s infinite; }
+    .led2 { animation-delay: 0.5s; }
+    .led3 { animation-delay: 1s; }
+    .paquete { animation: viajar 2.4s linear infinite; }
+    .paquete2 { animation-delay: 1.2s; }
+    @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes viajar { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  </style>
+  <defs>
+    <linearGradient id="servidor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a64"/>
+      <stop offset="1" stop-color="#132a4b"/>
+    </linearGradient>
+    <linearGradient id="cabeceraWeb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0066cc"/>
+      <stop offset="1" stop-color="#1a8cff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Navegador -->
+  <rect x="20" y="40" width="330" height="250" rx="14" fill="#ffffff"/>
+  <path d="M20 54a14 14 0 0 1 14-14h302a14 14 0 0 1 14 14v18H20z" fill="#e8eef6"/>
+  <circle cx="40" cy="56" r="5" fill="#f87171"/>
+  <circle cx="56" cy="56" r="5" fill="#fbbf24"/>
+  <circle cx="72" cy="56" r="5" fill="#4ade80"/>
+  <rect x="92" y="48" width="230" height="16" rx="8" fill="#ffffff"/>
+  <path d="M102 54.5v-1.5a3 3 0 0 1 6 0v1.5" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+  <rect x="100.5" y="54.5" width="9" height="6" rx="1.5" fill="#16a34a"/>
+  <text x="116" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6576">www.panaderia-lola.tfc</text>
+
+  <!-- Contenido de la web de ejemplo -->
+  <rect x="36" y="86" width="298" height="74" rx="8" fill="url(#cabeceraWeb)"/>
+  <rect x="52" y="104" width="120" height="10" rx="5" fill="#ffffff"/>
+  <rect x="52" y="122" width="170" height="6" rx="3" fill="#bfe0ff"/>
+  <rect x="52" y="134" width="140" height="6" rx="3" fill="#bfe0ff"/>
+  <circle cx="290" cy="123" r="22" fill="#ffffff" opacity="0.2"/>
+  <rect x="36" y="172" width="92" height="98" rx="8" fill="#f1f5fb"/>
+  <rect x="139" y="172" width="92" height="98" rx="8" fill="#f1f5fb"/>
+  <rect x="242" y="172" width="92" height="98" rx="8" fill="#f1f5fb"/>
+  <rect x="48" y="184" width="26" height="26" rx="7" fill="#dbeafe"/>
+  <rect x="151" y="184" width="26" height="26" rx="7" fill="#dcfce7"/>
+  <rect x="254" y="184" width="26" height="26" rx="7" fill="#fef3c7"/>
+  <rect x="48" y="222" width="66" height="6" rx="3" fill="#cbd5e1"/>
+  <rect x="48" y="234" width="52" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="151" y="222" width="66" height="6" rx="3" fill="#cbd5e1"/>
+  <rect x="151" y="234" width="52" height="6" rx="3" fill="#e2e8f0"/>
+  <rect x="254" y="222" width="66" height="6" rx="3" fill="#cbd5e1"/>
+  <rect x="254" y="234" width="52" height="6" rx="3" fill="#e2e8f0"/>
+
+  <!-- Conexión entre el servidor y el navegador -->
+  <path id="ruta" d="M410 250 C410 320 330 340 250 300" fill="none" stroke="#7cc4ff" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"/>
+  <circle class="paquete" r="5" fill="#7cc4ff" style="offset-path: path('M410 250 C410 320 330 340 250 300');"/>
+  <circle class="paquete paquete2" r="5" fill="#4ade80" style="offset-path: path('M410 250 C410 320 330 340 250 300');"/>
+
+  <!-- Servidor -->
+  <rect x="360" y="90" width="140" height="160" rx="14" fill="url(#servidor)" stroke="#2e4f80" stroke-width="2"/>
+  <rect x="374" y="106" width="112" height="36" rx="7" fill="#0f2240"/>
+  <rect x="374" y="152" width="112" height="36" rx="7" fill="#0f2240"/>
+  <rect x="374" y="198" width="112" height="36" rx="7" fill="#0f2240"/>
+  <rect x="386" y="121" width="50" height="6" rx="3" fill="#2e4f80"/>
+  <rect x="386" y="167" width="50" height="6" rx="3" fill="#2e4f80"/>
+  <rect x="386" y="213" width="50" height="6" rx="3" fill="#2e4f80"/>
+  <circle class="led" cx="458" cy="124" r="4" fill="#4ade80"/>
+  <circle class="led led2" cx="458" cy="170" r="4" fill="#4ade80"/>
+  <circle class="led led3" cx="458" cy="216" r="4" fill="#4ade80"/>
+  <circle cx="472" cy="124" r="4" fill="#7cc4ff"/>
+  <circle cx="472" cy="170" r="4" fill="#7cc4ff"/>
+  <circle cx="472" cy="216" r="4" fill="#7cc4ff"/>
+
+  <!-- Tarjeta flotante: estado del servidor -->
+  <rect x="300" y="14" width="190" height="54" rx="12" fill="#ffffff"/>
+  <circle cx="324" cy="41" r="12" fill="#dcfce7"/>
+  <path d="M318 41l4 4 8-8" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="344" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0b1f3a">Apache activo</text>
+  <text x="344" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6576">Revisado hace 5 min</text>
+
+  <!-- Tarjeta flotante: copia de seguridad -->
+  <rect x="0" y="318" width="210" height="58" rx="12" fill="#ffffff"/>
+  <circle cx="26" cy="347" r="13" fill="#dbeafe"/>
+  <path d="M20 347a6 6 0 1 1 2 4.5M20 351v-4h4" fill="none" stroke="#0066cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="342" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0b1f3a">Copia completada</text>
+  <text x="48" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6576">Hoy a las 03:00 · incremental</text>
+  <rect x="48" y="364" width="140" height="4" rx="2" fill="#e2e8f0"/>
+  <rect x="48" y="364" width="140" height="4" rx="2" fill="#16a34a"/>
+</svg>

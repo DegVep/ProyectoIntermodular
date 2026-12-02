@@ -15,93 +15,203 @@
 <body id="arriba">
 
     <header id="cabecera">
-        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
-        <span class="marca">Dominia</span>
-        <p>Tu web, tu dominio, nuestro servidor.</p>
+        <div class="container">
+            <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+            <nav id="menu">
+                <a href="index.html">Inicio</a>
+                <a class="activo" href="planes.html">Planes</a>
+                <a href="faq.html">Ayuda</a>
+                <a href="mapa.html">Mapa del sitio</a>
+                <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
+            </nav>
+        </div>
     </header>
 
-    <nav id="menu">
-        <a href="index.html">Inicio</a>
-        <a class="activo" href="planes.html">Planes</a>
-        <a href="contratar.html">Contratar</a>
-        <a href="faq.html">Preguntas frecuentes</a>
-        <a href="mapa.html">Mapa del sitio</a>
-    </nav>
+    <main>
 
-    <main class="container">
-
-        <h1>Planes y precios</h1>
-        <p>Todos los planes incluyen dominio propio, acceso SFTP y copias de seguridad diarias.
-           Elige según el espacio que necesites y el tipo de soporte.</p>
-
-        <div class="tabla">
-            <table>
-                <caption>Planes de alojamiento de Dominia</caption>
-                <thead>
-                    <tr>
-                        <th colspan="2">Característica</th>
-                        <th>Básico</th>
-                        <th class="recomendado">Pro (recomendado)</th>
-                        <th>Empresa</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th rowspan="2">Precio</th>
-                        <th>Mensual</th>
-                        <td>3 &euro;</td>
-                        <td class="pro">7 &euro;</td>
-                        <td>15 &euro;</td>
-                    </tr>
-                    <tr>
-                        <th>Anual <span class="oferta">(2 meses gratis)</span></th>
-                        <td>30 &euro;</td>
-                        <td class="pro">70 &euro;</td>
-                        <td>150 &euro;</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2">Espacio en disco</th>
-                        <td>100 MB</td>
-                        <td class="pro">500 MB</td>
-                        <td>2 GB</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2">Soporte</th>
-                        <td>Correo</td>
-                        <td class="pro">Correo (en 24 h)</td>
-                        <td>Correo y teléfono</td>
-                    </tr>
-                    <tr>
-                        <th colspan="2">Dominio .tfc, SFTP y copias diarias</th>
-                        <td colspan="3">Incluido en todos los planes</td>
-                    </tr>
-                    <tr>
-                        <td colspan="2"></td>
-                        <td><a class="boton" href="contratar.html">Contratar</a></td>
-                        <td class="pro"><a class="boton recomendado latido" href="contratar.html">Contratar</a></td>
-                        <td><a class="boton" href="contratar.html">Contratar</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <p class="nota">Precios sin IVA. Se aplicará el 21 % de IVA en la factura.</p>
-
-        <section class="tarjeta revelar">
-            <h2>¿Cuánto espacio necesito?</h2>
-            <ul>
-                <li><strong>Básico:</strong> una web sencilla de presentación con pocas fotos (una tienda de barrio, un currículum).</li>
-                <li><strong>Pro:</strong> una web con muchas páginas e imágenes (un restaurante con su carta, un pequeño blog).</li>
-                <li><strong>Empresa:</strong> webs grandes, con catálogos, vídeos o documentos para descargar.</li>
-            </ul>
-            <p>Te avisamos por correo cuando llegues al 80 % de tu espacio, para que puedas cambiar de plan a tiempo.</p>
+        <section class="cabecera-pagina">
+            <div class="container">
+                <p class="migas"><a href="index.html">Inicio</a> / Planes</p>
+                <h1>Planes y precios</h1>
+                <p>Todos los planes incluyen dominio propio, acceso SFTP y copias de seguridad diarias.
+                   Elige según el espacio que necesites y el tipo de soporte.</p>
+            </div>
         </section>
 
-        <p class="arriba"><a href="#arriba">Volver arriba</a></p>
+        <section class="seccion">
+            <div class="container">
+                <div class="rejilla">
+                    <article class="tarjeta plan aparece retraso1">
+                        <h2>Básico</h2>
+                        <p>Para una web de presentación sencilla.</p>
+                        <p class="precio">3 &euro;<small> /mes</small></p>
+                        <p class="nota">o 30 &euro; al año (2 meses gratis)</p>
+                        <ul>
+                            <li>100 MB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Acceso SFTP</li>
+                            <li>Copias de seguridad diarias</li>
+                            <li>Soporte por correo</li>
+                        </ul>
+                        <a class="boton boton-gris ancho-completo" href="contratar.html">Elegir Básico</a>
+                    </article>
+                    <article class="tarjeta plan plan-destacado aparece retraso2">
+                        <span class="distintivo">Recomendado</span>
+                        <h2>Pro</h2>
+                        <p>Para webs con muchas páginas e imágenes.</p>
+                        <p class="precio">7 &euro;<small> /mes</small></p>
+                        <p class="nota">o 70 &euro; al año (2 meses gratis)</p>
+                        <ul>
+                            <li>500 MB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Acceso SFTP</li>
+                            <li>Copias de seguridad diarias</li>
+                            <li>Soporte por correo en 24 h</li>
+                        </ul>
+                        <a class="boton ancho-completo" href="contratar.html">Elegir Pro</a>
+                    </article>
+                    <article class="tarjeta plan aparece retraso3">
+                        <h2>Empresa</h2>
+                        <p>Para catálogos, vídeos y documentos.</p>
+                        <p class="precio">15 &euro;<small> /mes</small></p>
+                        <p class="nota">o 150 &euro; al año (2 meses gratis)</p>
+                        <ul>
+                            <li>2 GB de espacio</li>
+                            <li>Dominio .tfc incluido</li>
+                            <li>Acceso SFTP</li>
+                            <li>Copias de seguridad diarias</li>
+                            <li>Soporte por correo y teléfono</li>
+                        </ul>
+                        <a class="boton boton-gris ancho-completo" href="contratar.html">Elegir Empresa</a>
+                    </article>
+                </div>
+                <p class="centrado nota separado">Precios sin IVA. Se aplicará el 21 % de IVA en la factura.</p>
+            </div>
+        </section>
+
+        <section class="seccion seccion-alterna" id="comparativa">
+            <div class="container revelar">
+                <div class="titulo-seccion">
+                    <span class="antetitulo">Comparativa</span>
+                    <h2>Todos los detalles, plan a plan</h2>
+                </div>
+                <div class="tabla">
+                    <table>
+                        <caption>Planes de alojamiento de Dominia</caption>
+                        <thead>
+                            <tr>
+                                <th colspan="2">Característica</th>
+                                <th>Básico</th>
+                                <th class="pro">Pro (recomendado)</th>
+                                <th>Empresa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th rowspan="2">Precio</th>
+                                <th>Mensual</th>
+                                <td>3 &euro;</td>
+                                <td class="pro">7 &euro;</td>
+                                <td>15 &euro;</td>
+                            </tr>
+                            <tr>
+                                <th>Anual <span class="oferta">(2 meses gratis)</span></th>
+                                <td>30 &euro;</td>
+                                <td class="pro">70 &euro;</td>
+                                <td>150 &euro;</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Espacio en disco</th>
+                                <td>100 MB</td>
+                                <td class="pro">500 MB</td>
+                                <td>2 GB</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Soporte</th>
+                                <td>Correo</td>
+                                <td class="pro">Correo (en 24 h)</td>
+                                <td>Correo y teléfono</td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Dominio .tfc, SFTP y copias diarias</th>
+                                <td colspan="3">Incluido en todos los planes</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2"></td>
+                                <td><a class="boton boton-pequeno boton-gris" href="contratar.html">Contratar</a></td>
+                                <td class="pro"><a class="boton boton-pequeno" href="contratar.html">Contratar</a></td>
+                                <td><a class="boton boton-pequeno boton-gris" href="contratar.html">Contratar</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="nota separado">Precios sin IVA. Se aplicará el 21 % de IVA en la factura.</p>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="container dos-columnas revelar">
+                <div>
+                    <span class="antetitulo">Ayuda para elegir</span>
+                    <h2>¿Cuánto espacio necesito?</h2>
+                    <p>Te avisamos por correo cuando llegues al 80 % de tu espacio, para que puedas cambiar de plan a tiempo
+                       y sin perder nada de tu web.</p>
+                </div>
+                <ul class="tarjeta">
+                    <li><strong>Básico:</strong> una web sencilla de presentación con pocas fotos (una tienda de barrio, un currículum).</li>
+                    <li><strong>Pro:</strong> una web con muchas páginas e imágenes (un restaurante con su carta, un pequeño blog).</li>
+                    <li><strong>Empresa:</strong> webs grandes, con catálogos, vídeos o documentos para descargar.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="banda-llamada">
+            <div class="container revelar">
+                <h2>¿Aún tienes dudas?</h2>
+                <p>Consulta las preguntas frecuentes o escríbenos a <a href="mailto:info@dominia.tfc">info@dominia.tfc</a>.</p>
+                <div class="grupo-botones">
+                    <a class="boton boton-verde" href="contratar.html">Contratar ahora</a>
+                    <a class="boton boton-claro" href="faq.html">Preguntas frecuentes</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer id="pie">
-        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
-        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+        <div class="container">
+            <div class="pie-columnas">
+                <div>
+                    <a class="logo logo-claro" href="index.html"><img src="img/logo.svg" alt="" width="37" height="37" />Dominia</a>
+                    <p>Alojamiento web en servidores Linux con Apache. Tu web, tu dominio, nuestro servidor.</p>
+                </div>
+                <div>
+                    <h3>Servicio</h3>
+                    <ul>
+                        <li><a href="planes.html">Planes y precios</a></li>
+                        <li><a href="contratar.html">Contratar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Ayuda</h3>
+                    <ul>
+                        <li><a href="faq.html">Preguntas frecuentes</a></li>
+                        <li><a href="faq.html#subir">Cómo subir mi web</a></li>
+                        <li><a href="mapa.html">Mapa del sitio</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><a href="mailto:info@dominia.tfc">info@dominia.tfc</a></li>
+                        <li><a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="pie-legal">&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
+               &middot; Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>
+               &middot; <a href="#arriba">Volver arriba</a></p>
+        </div>
     </footer>
 
 </body>
