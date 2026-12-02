@@ -1,0 +1,4 @@
+* text=auto
+# Los scripts se ejecutan en Debian: con saltos de línea de Windows (CRLF) fallan
+*.sh text eol=lf
+*.py text eol=lf
