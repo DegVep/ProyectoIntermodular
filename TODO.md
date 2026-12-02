@@ -44,7 +44,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `AW-U1` Páginas de error personalizadas (404, 500)
 - [x] `SO` Usuarios y grupos por cliente; `chmod 750` en `/var/www/<dominio>`
 - [ ] `SO` Cuotas de disco por usuario
-- [ ] `SR-T5` SSH para administración con claves pública/privada
+- [x] `SR-T5` SSH para administración con claves pública/privada
 - [ ] `SR-T5` SFTP enjaulado (chroot) para que cada cliente suba su web
 - [ ] `SR-T5` Captura Wireshark: contraseña visible con Telnet vs cifrada con SSH (justifica no usar FTP/Telnet)
 - [ ] `SR-T5` `AW-U1` HTTPS: crear CA propia con openssl, certificado por dominio (clave pública/privada, certificado digital)
@@ -92,11 +92,11 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 
 ## Fase 5 – Mantenimiento y copias de seguridad
 - [ ] `SI` Redactar la política de copias: qué, frecuencia, medio, cómo (comprimidas, cifradas), dónde
-- [ ] `SI` `SO` Copia **completa** semanal + **incremental** diaria (`tar` + `date +%Y%m%d` en el nombre)
+- [x] `SI` `SO` Copia **completa** semanal + **incremental** diaria (`tar` + `date +%Y%m%d` en el nombre)
 - [ ] `SI` Copias guardadas en otra VM (otra "ubicación"), enviadas por SSH (`scp`/`rsync`)
-- [ ] `SO` Rotación: borrar copias de más de 7 días (`find -mtime +7 -exec rm {} \;`)
+- [x] `SO` Rotación: borrar copias de más de 7 días (`find -mtime +7 -exec rm {} \;`)
 - [ ] `SO` Programar copias y monitor (cron o systemd timer)
-- [ ] `SO` Script de restauración y prueba real de restaurar
+- [x] `SO` Script de restauración y prueba real de restaurar
 - [ ] `SO` `PY` Monitor: comprobar cada web de `clientes.txt`, guardar log (`>>`), ver con `tail -f`
 - [ ] Aviso al pasar el 80 % de cuota
 
