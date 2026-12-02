@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <!-- Ilustración de la portada: servidor conectado a varias webs -->
+  <rect x="110" y="40" width="80" height="120" rx="8" fill="#004c99"/>
+  <rect x="120" y="55" width="60" height="14" rx="3" fill="#99ccff"/>
+  <rect x="120" y="80" width="60" height="14" rx="3" fill="#99ccff"/>
+  <rect x="120" y="105" width="60" height="14" rx="3" fill="#99ccff"/>
+  <circle cx="172" cy="62" r="3" fill="#16a34a"/>
+  <circle cx="172" cy="87" r="3" fill="#16a34a"/>
+  <circle cx="172" cy="112" r="3" fill="#16a34a"/>
+  <line x1="110" y1="70" x2="50" y2="40" stroke="#0066cc" stroke-width="3"/>
+  <line x1="110" y1="100" x2="40" y2="110" stroke="#0066cc" stroke-width="3"/>
+  <line x1="110" y1="130" x2="55" y2="170" stroke="#0066cc" stroke-width="3"/>
+  <line x1="190" y1="70" x2="250" y2="40" stroke="#0066cc" stroke-width="3"/>
+  <line x1="190" y1="100" x2="260" y2="110" stroke="#0066cc" stroke-width="3"/>
+  <line x1="190" y1="130" x2="245" y2="170" stroke="#0066cc" stroke-width="3"/>
+  <rect x="20" y="25" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="12" y="95" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="28" y="155" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="230" y="25" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="238" y="95" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <rect x="222" y="155" width="50" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+</svg>

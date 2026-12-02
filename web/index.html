@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Proyecto Intermodular - Dominia | CC BY-NC-SA 4.0 | Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Dominia: alojamiento web en Linux con dominio propio, copias de seguridad diarias y acceso SFTP. Tu web publicada en minutos." />
+    <meta name="keywords" content="hosting, alojamiento web, dominio, Linux, Apache, SFTP, copias de seguridad" />
+    <meta name="author" content="Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas" />
+    <title>Dominia - Alojamiento web con dominio propio</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+</head>
+<body id="arriba">
+
+    <header id="cabecera">
+        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
+        <span class="marca">Dominia</span>
+        <p>Tu web, tu dominio, nuestro servidor.</p>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="contratar.html">Contratar</a>
+        <a href="faq.html">Preguntas frecuentes</a>
+        <a href="mapa.html">Mapa del sitio</a>
+    </nav>
+
+    <main class="container">
+
+        <section class="portada tarjeta">
+            <h1>Publica tu web en minutos</h1>
+            <img src="img/servidor.svg" alt="Un servidor conectado a varias páginas web" width="300" height="200" />
+            <p>En Dominia alojamos tu página web en nuestros servidores <strong>Linux</strong> con <strong>Apache</strong>,
+               con tu propio dominio, copias de seguridad diarias y una conexión segura para subir tus archivos.</p>
+            <p class="oferta">Oferta de lanzamiento: paga un año y te regalamos 2 meses.</p>
+            <a class="boton" href="planes.html">Ver planes</a>
+            <a class="boton recomendado" href="contratar.html">Contratar ahora</a>
+        </section>
+
+        <section>
+            <h2 id="incluye">Qué incluye</h2>
+
+            <article class="tarjeta">
+                <img src="img/dominio.svg" alt="" width="64" height="64" />
+                <h3>Tu propio dominio</h3>
+                <p>Elige un nombre como <em>panaderia-lola.tfc</em> y tu web estará disponible en
+                   <em>www.panaderia-lola.tfc</em> desde el primer momento.</p>
+            </article>
+
+            <article class="tarjeta">
+                <img src="img/copias.svg" alt="" width="64" height="64" />
+                <h3>Copias de seguridad diarias</h3>
+                <p>Cada noche guardamos una copia de tu web. Si borras algo por error, la recuperamos.
+                   Una copia completa cada semana y una incremental el resto de días.</p>
+            </article>
+
+            <article class="tarjeta">
+                <img src="img/escudo.svg" alt="" width="64" height="64" />
+                <h3>Seguridad</h3>
+                <p>Cada cliente tiene su propio espacio aislado: nadie más puede ver ni tocar tus archivos.
+                   Subes tu web por <abbr title="SSH File Transfer Protocol">SFTP</abbr>, con la conexión cifrada.</p>
+            </article>
+        </section>
+
+        <section>
+            <h2 id="como-funciona">Cómo funciona</h2>
+            <ol>
+                <li>Elige el <a href="planes.html">plan</a> que mejor se adapte a ti.</li>
+                <li>Rellena el <a href="contratar.html">formulario de contratación</a> con tu dominio.</li>
+                <li>Recibirás tus datos de acceso por correo electrónico.</li>
+                <li>Sube tus archivos por SFTP y tu web ya estará en Internet.</li>
+            </ol>
+        </section>
+
+        <aside class="tarjeta">
+            <h3>¿Sabías que...?</h3>
+            <p>Todas las webs de Dominia comparten servidor, pero cada una tiene su propio
+               <em>virtual host</em>: el servidor sabe qué web enseñarte por el nombre que escribes en el navegador.
+               Puedes leer más sobre el servidor web que usamos en la
+               <a href="https://httpd.apache.org/" target="_blank">página oficial de Apache</a>.</p>
+        </aside>
+
+        <section>
+            <h2 id="contacto">Contacto</h2>
+            <p>¿Tienes dudas? Mira las <a href="faq.html">preguntas frecuentes</a> o escríbenos a
+               <a href="mailto:info@dominia.tfc">info@dominia.tfc</a>.
+               Para incidencias técnicas: <a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a>.</p>
+        </section>
+
+        <p class="arriba"><a href="#arriba">Volver arriba</a></p>
+    </main>
+
+    <footer id="pie">
+        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
+        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+    </footer>
+
+</body>
+</html>

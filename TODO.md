@@ -20,7 +20,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] Crear repositorio Git compartido
 - [x] Elegir TLD inventado: `.tfc`
 - [x] Licencia: CC BY-NC-SA 4.0 (`LICENSE.md`): «Proyecto Intermodular» de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas
-- [ ] Cabecera de licencia en cada script (`# SPDX-License-Identifier: CC-BY-NC-SA-4.0`) y en el pie de la web
+- [x] Cabecera de licencia en cada script (`# SPDX-License-Identifier: CC-BY-NC-SA-4.0`) y en el pie de la web
 - [ ] Preguntar al profesor: ¿Apache o Nginx? ¿se puede usar algo fuera del temario (Flask)? (cron: decidido no usarlo)
 
 ## Fase 1 – Red (VM Router, Debian) 
@@ -75,17 +75,17 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] Probar flujo completo: alta → web visible por dominio → baja → web eliminada
 
 ## Fase 4 – Web pública (HTML + CSS)
-- [ ] `AW-U1` Diseñar el árbol del sitio (máx. 4–5 niveles) y el mapa del sitio
-- [ ] `AW-U1` `<title>`, `<h1>/<h2>` y `<meta>` description/keywords en cada página (buscadores)
-- [ ] `AW-U2` Estructura HTML5 semántica: `header`, `nav`, `section`, `article`, `footer`
-- [ ] `AW-U2` Portada con imágenes y enlaces (internos, externos, `mailto:`, anclas)
-- [ ] `AW-U2` Tabla de planes con `<caption>`, `<th>`, `colspan`/`rowspan`
-- [ ] `AW-U2` Formulario de contratación: text, email, password, radio (plan), select (meses), checkbox (condiciones), submit/reset
-- [ ] `AW-U2` Atributos HTML5: `required`, `placeholder`, `autofocus`
-- [ ] `AW-U2` Preguntas frecuentes con listas (`ul`, `ol`, `dl`)
-- [ ] `AW-U2` CSS externo (`estilos.css`): selectores de etiqueta, `.clase`, `#id`, `:hover`, unidades `rem`
-- [ ] `AW-U2` Responsive con media queries (probar en móvil)
-- [ ] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas
+- [x] `AW-U1` Diseñar el árbol del sitio (máx. 4–5 niveles) y el mapa del sitio
+- [x] `AW-U1` `<title>`, `<h1>/<h2>` y `<meta>` description/keywords en cada página (buscadores)
+- [x] `AW-U2` Estructura HTML5 semántica: `header`, `nav`, `section`, `article`, `footer`
+- [x] `AW-U2` Portada con imágenes y enlaces (internos, externos, `mailto:`, anclas)
+- [x] `AW-U2` Tabla de planes con `<caption>`, `<th>`, `colspan`/`rowspan`
+- [x] `AW-U2` Formulario de contratación: text, email, password, radio (plan), select (meses), checkbox (condiciones), submit/reset
+- [x] `AW-U2` Atributos HTML5: `required`, `placeholder`, `autofocus`
+- [x] `AW-U2` Preguntas frecuentes con listas (`ul`, `ol`, `dl`) y `details`
+- [x] `AW-U2` CSS externo (`estilos.css`): selectores de etiqueta, `.clase`, `#id`, `:hover`, unidades `rem`
+- [x] `AW-U2` Adaptada al móvil sin media queries (no están en el temario): ancho máximo, tamaños en `rem`, tabla con desplazamiento; probada a 375 px
+- [x] `AW-U2` Código limpio estilo XHTML: minúsculas, etiquetas cerradas, atributos entre comillas
 - [x] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
 - [x] `AW-U2` Página "servicio suspendido"
 - [ ] `PY` `AW-U2` Página `estado.html` generada por el monitor: tabla con el estado de cada web

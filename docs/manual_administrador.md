@@ -15,7 +15,7 @@ Este manual explica cómo se administra el servidor de hosting de Dominia: dónd
 └── backups/      copias de seguridad (solo root: permisos 700)
 
 /var/www/<dominio>/   la web de cada cliente (también es su carpeta personal)
-/var/www/dominia/     páginas comunes: errores/ (403, 404, 500) y suspendido/
+/var/www/dominia/     páginas comunes: errores/ (403, 404, 500), suspendido/ y web/ (web pública de Dominia)
 
 /etc/apache2/sites-available/<dominio>.conf   virtual host de cada cliente
 /etc/apache2/conf-available/dominia.conf      configuración común de Apache
@@ -115,7 +115,7 @@ sudo ./instalar_apache.sh
 
 Se ejecuta una vez después de instalar Apache (y se puede repetir sin problema):
 
-1. Copia las páginas comunes a `/var/www/dominia`: errores 403, 404 y 500, y la página de servicio suspendido.
+1. Copia las páginas comunes a `/var/www/dominia`: errores 403, 404 y 500, la página de servicio suspendido y la web pública de Dominia (carpeta `web/` del proyecto, copiada antes a `/opt/dominia/web`). La web pública tiene el virtual host `000-dominia.conf` (`dominia.tfc` y `www.dominia.tfc`); como es el primero, también se muestra al entrar por la IP o con un dominio que no existe, en lugar de la página de Debian (`000-default` se desactiva).
 2. Instala y activa la configuración común (`a2enconf dominia`):
    - `ErrorDocument`: páginas de error propias para todas las webs;
    - `Options -Indexes`: si falta `index.html` se ve un 403, no la lista de archivos;
@@ -246,14 +246,14 @@ grep ERROR /opt/dominia/logs/monitor.log
 Desde el PC (PowerShell, en la carpeta del proyecto):
 
 ```powershell
-scp -P 2222 -r scripts plantillas diego@127.0.0.1:~
+scp -P 2222 -r scripts plantillas web diego@127.0.0.1:~
 ```
 
 En el servidor:
 
 ```bash
 sudo mkdir -p /opt/dominia/{scripts,plantillas,datos,logs,backups}
-sudo cp -r ~/scripts ~/plantillas /opt/dominia/
+sudo cp -r ~/scripts ~/plantillas ~/web /opt/dominia/
 sudo chmod +x /opt/dominia/scripts/*.sh
 sudo apt install apache2
 sudo /opt/dominia/scripts/instalar_apache.sh

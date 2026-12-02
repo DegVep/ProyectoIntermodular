@@ -1,2 +1,5 @@
 # Material de los profesores: no es nuestro ni está bajo nuestra licencia
 Temario/
+
+# Configuración local de Claude Code (rutas de este PC)
+.claude/

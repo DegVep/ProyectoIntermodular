@@ -6,6 +6,7 @@
 # Prepara Apache para Dominia (se ejecuta una vez, después de "apt install apache2"):
 #   - páginas de error 403/404/500 y página de "servicio suspendido" comunes
 #   - configuración común (/etc/apache2/conf-available/dominia.conf)
+#   - web pública de Dominia (dominia.tfc), que sustituye a la página de Debian
 #   - un virtual host para cada cliente que ya esté en clientes.txt
 # Se puede volver a ejecutar sin problema: deja todo como debe estar.
 # Uso: sudo ./instalar_apache.sh
@@ -33,14 +34,25 @@ fi
 mkdir -p $COMUN/errores $COMUN/suspendido
 cp $PLANTILLAS/errores/*.html $COMUN/errores/
 cp $PLANTILLAS/suspendido.html $COMUN/suspendido/index.html
+
+# Web pública de Dominia (carpeta web/ del proyecto)
+rm -rf $COMUN/web
+cp -r $BASE/web $COMUN/web
+
+# Solo root puede modificarlas; todos (Apache incluido) pueden leerlas
 chown -R root:root $COMUN
-chmod -R 755 $COMUN
-echo "Páginas comunes copiadas a $COMUN"
+chmod -R u=rwX,go=rX $COMUN
+echo "Páginas comunes y web de Dominia copiadas a $COMUN"
 
 # ---------- 2. Configuración común ----------
 
 cp $PLANTILLAS/apache-dominia.conf /etc/apache2/conf-available/dominia.conf
 a2enconf -q dominia
+
+# Web de Dominia como sitio por defecto, en lugar de la página de Debian
+cp $PLANTILLAS/vhost_dominia.conf $SITIOS/000-dominia.conf
+a2ensite -q 000-dominia
+a2dissite -q 000-default 2> /dev/null
 
 # ---------- 3. Virtual host de cada cliente ----------
 

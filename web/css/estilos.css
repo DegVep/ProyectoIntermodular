@@ -1,0 +1,250 @@
+/* Proyecto Intermodular - Dominia - estilos.css
+   Autores: Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas
+   SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+   Hoja de estilos externa común a todas las páginas.
+   Tamaños de letra en rem: se adaptan si el usuario cambia la letra del navegador.
+   Sin anchos fijos: la página se adapta sola a pantallas pequeñas (móvil). */
+
+/* ---------- Selectores de etiqueta ---------- */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f0f2f5;
+    margin: 0;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #0066cc;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 1.6rem;
+    color: #004c99;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 0.3rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #004c99;
+}
+
+a {
+    color: #0066cc;
+}
+
+a:hover {
+    color: #dc2626;
+}
+
+img {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+caption {
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 0.5rem;
+}
+
+th, td {
+    border: 1px solid #cccccc;
+    padding: 0.6rem;
+    text-align: center;
+}
+
+th {
+    background-color: #e6f0fa;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.4rem;
+    border: 1px solid #999999;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input[type="radio"], input[type="checkbox"] {
+    width: auto;
+}
+
+label {
+    font-weight: bold;
+}
+
+details {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+summary {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+dt {
+    font-weight: bold;
+    color: #004c99;
+}
+
+dd {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Selectores de id (elementos únicos) ---------- */
+
+#cabecera {
+    background-color: #0066cc;
+    color: #ffffff;
+    padding: 1rem;
+    text-align: center;
+}
+
+#cabecera img {
+    vertical-align: middle;
+}
+
+#cabecera p {
+    margin: 0.3rem 0 0 0;
+}
+
+.marca {
+    font-size: 2rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+#menu {
+    background-color: #004c99;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+#menu a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+}
+
+#menu a:hover {
+    background-color: #ffffff;
+    color: #004c99;
+}
+
+#pie {
+    background-color: #333333;
+    color: #dddddd;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 1rem;
+    margin-top: 2rem;
+}
+
+#pie a {
+    color: #99ccff;
+}
+
+/* ---------- Selectores de clase (reutilizables) ---------- */
+
+/* Caja central de contenido */
+.container {
+    max-width: 60rem;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+/* Bloque blanco con borde redondeado */
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.tarjeta img {
+    width: 4rem;
+}
+
+/* Si la tabla no cabe en el móvil, se desplaza de lado en vez de romper la página */
+.tabla {
+    overflow-x: auto;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #0066cc;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: auto;
+}
+
+.boton:hover {
+    background-color: #004c99;
+    color: #ffffff;
+}
+
+.boton-secundario {
+    background-color: #777777;
+}
+
+.recomendado {
+    background-color: #16a34a;
+    color: #ffffff;
+}
+
+.oferta {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.portada {
+    text-align: center;
+}
+
+.portada img {
+    width: 18rem;
+}
+
+.nota {
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.etiqueta {
+    font-weight: bold;
+}
+
+.arriba {
+    text-align: right;
+    font-size: 0.9rem;
+}

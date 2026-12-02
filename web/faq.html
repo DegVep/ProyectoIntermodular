@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Proyecto Intermodular - Dominia | CC BY-NC-SA 4.0 | Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Preguntas frecuentes sobre el alojamiento web de Dominia: dominios, SFTP, copias de seguridad y planes." />
+    <meta name="keywords" content="preguntas frecuentes, ayuda hosting, SFTP, dominio, copias de seguridad, Dominia" />
+    <meta name="author" content="Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas" />
+    <title>Preguntas frecuentes - Dominia</title>
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+</head>
+<body id="arriba">
+
+    <header id="cabecera">
+        <img src="img/logo.svg" alt="Logo de Dominia" width="64" height="64" />
+        <span class="marca">Dominia</span>
+        <p>Tu web, tu dominio, nuestro servidor.</p>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="planes.html">Planes</a>
+        <a href="contratar.html">Contratar</a>
+        <a href="faq.html">Preguntas frecuentes</a>
+        <a href="mapa.html">Mapa del sitio</a>
+    </nav>
+
+    <main class="container">
+
+        <h1>Preguntas frecuentes</h1>
+
+        <!-- Índice con enlaces a anclas dentro de la misma página -->
+        <ul>
+            <li><a href="#generales">Preguntas generales</a></li>
+            <li><a href="#subir">Cómo subir mi web</a></li>
+            <li><a href="#glosario">Glosario</a></li>
+        </ul>
+
+        <section>
+            <h2 id="generales">Preguntas generales</h2>
+
+            <details>
+                <summary>¿Qué es un alojamiento web (hosting)?</summary>
+                <p>Es el espacio en un servidor conectado a Internet donde se guardan los archivos de tu web,
+                   para que cualquiera pueda verla a cualquier hora.</p>
+            </details>
+
+            <details>
+                <summary>¿Puedo cambiar de plan más adelante?</summary>
+                <p>Sí. Puedes pasar a un plan superior en cualquier momento sin perder nada de tu web.
+                   Te avisamos cuando llegues al 80 % de tu espacio.</p>
+            </details>
+
+            <details>
+                <summary>¿Qué pasa si no pago a tiempo?</summary>
+                <p>Tu web queda <strong>suspendida</strong>: se muestra una página de aviso, pero no borramos nada.
+                   En cuanto se regulariza el pago, vuelve a funcionar tal y como estaba.</p>
+            </details>
+
+            <details>
+                <summary>¿Y si borro un archivo por error?</summary>
+                <p>Hacemos copias de seguridad todos los días y las guardamos una semana.
+                   Escribe a <a href="mailto:soporte@dominia.tfc">soporte@dominia.tfc</a> y lo recuperamos.</p>
+            </details>
+        </section>
+
+        <section>
+            <h2 id="subir">Cómo subir mi web</h2>
+            <p>Necesitas un programa de SFTP, por ejemplo
+               <a href="https://filezilla-project.org/" target="_blank">FileZilla</a> (gratuito). Después:</p>
+            <ol>
+                <li>Abre FileZilla y escribe como servidor <code>sftp://www.tu-dominio.tfc</code>.</li>
+                <li>Introduce el usuario y la contraseña que te enviamos por correo.</li>
+                <li>Arrastra los archivos de tu web a la carpeta del servidor.</li>
+                <li>La página principal tiene que llamarse <code>index.html</code>.</li>
+                <li>Abre tu dominio en el navegador para comprobar que todo se ve bien.</li>
+            </ol>
+            <p>Lo que <strong>no</strong> debes subir:</p>
+            <ul>
+                <li>Archivos con contraseñas o datos personales.</li>
+                <li>Copias de seguridad de tu ordenador.</li>
+                <li>Archivos que no sean tuyos (música, películas...).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2 id="glosario">Glosario</h2>
+            <dl>
+                <dt>Dominio</dt>
+                <dd>El nombre de tu web, por ejemplo <em>panaderia-lola.tfc</em>. Es más fácil de recordar que una dirección IP.</dd>
+
+                <dt>DNS</dt>
+                <dd>El servicio que traduce el nombre del dominio a la dirección IP del servidor.</dd>
+
+                <dt>Servidor web</dt>
+                <dd>El programa que envía tus páginas al navegador de quien las visita. Nosotros usamos Apache.</dd>
+
+                <dt>SFTP</dt>
+                <dd>Forma segura de subir archivos al servidor: la contraseña y los archivos viajan cifrados.</dd>
+
+                <dt>Copia incremental</dt>
+                <dd>Copia que solo guarda lo que ha cambiado desde el día anterior, para ocupar menos espacio.</dd>
+
+                <dt>Error 404</dt>
+                <dd>Código que devuelve el servidor cuando la página que se pide no existe.</dd>
+            </dl>
+        </section>
+
+        <p class="arriba"><a href="#arriba">Volver arriba</a></p>
+    </main>
+
+    <footer id="pie">
+        <p>&copy; 2026 Dominia &middot; Proyecto Intermodular de Diego Borgia, Thirza Pardo Figueroa y Salvador Cutillas.</p>
+        <p>Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank">CC BY-NC-SA 4.0</a>.</p>
+    </footer>
+
+</body>
+</html>

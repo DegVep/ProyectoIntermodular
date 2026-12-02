@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Logo de Dominia: un globo (Internet) con una D -->
+  <circle cx="32" cy="32" r="29" fill="#ffffff" stroke="#004c99" stroke-width="4"/>
+  <ellipse cx="32" cy="32" rx="12" ry="29" fill="none" stroke="#99ccff" stroke-width="2"/>
+  <line x1="3" y1="32" x2="61" y2="32" stroke="#99ccff" stroke-width="2"/>
+  <text x="32" y="43" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#0066cc" text-anchor="middle">D</text>
+</svg>

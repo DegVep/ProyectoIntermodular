@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Icono de copias de seguridad: dos discos y una flecha circular -->
+  <ellipse cx="26" cy="16" rx="18" ry="6" fill="#99ccff" stroke="#004c99" stroke-width="2"/>
+  <path d="M8 16 V40 C8 44 16 46 26 46 C36 46 44 44 44 40 V16" fill="#99ccff" stroke="#004c99" stroke-width="2"/>
+  <path d="M8 28 C8 32 16 34 26 34 C36 34 44 32 44 28" fill="none" stroke="#004c99" stroke-width="2"/>
+  <circle cx="46" cy="46" r="13" fill="#16a34a"/>
+  <path d="M40 46 A6 6 0 1 1 46 52" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M37 43 L40 47 L44 43" fill="none" stroke="#ffffff" stroke-width="3"/>
+</svg>
