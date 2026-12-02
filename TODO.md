@@ -58,9 +58,10 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] Añadir registro DNS a la zona + subir serial + `rndc reload`
 - [x] Añadir línea a `clientes.txt` con `>>`
 - [x] `baja_cliente.sh` (deshace todo; pide confirmación con `read`)
-- [ ] `suspender_cliente.sh` (vhost apunta a página "servicio suspendido")
-- [ ] `info_sistema.sh`: menú `case` con particiones (`df`), memoria, procesos (`ps`, `top`), `uptime`, versión (`uname -a`)
-- [ ] Listados con tuberías: clientes por plan (`cut -d: -f3 | sort | uniq`), nº de clientes (`wc -l`), buscar (`grep`)
+- [x] `suspender_cliente.sh`: bloquea usuario (`usermod -L`) y quita lectura a Apache (`chmod 700`)
+- [ ] `AW-U1` Que el vhost de un cliente suspendido muestre la página "servicio suspendido"
+- [x] `info_sistema.sh`: menú `case` con particiones (`df`), memoria, procesos (`ps`, `top`), `uptime`, versión (`uname -a`)
+- [x] Listados con tuberías: clientes por plan (`cut -d: -f3 | sort | uniq`), nº de clientes (`wc -l`), buscar (`grep`)
 
 ### Python (`PY`)
 - [ ] `dominia.py`: menú en bucle `while` con `match/case` (alta, baja, listar, informe, salir)
