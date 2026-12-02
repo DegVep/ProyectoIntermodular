@@ -101,8 +101,9 @@ mkdir -p $WEB/$dominio
 sed "s/DOMINIO/$dominio/g" $PLANTILLA > $WEB/$dominio/index.html
 
 # 750: el cliente todo, Apache (www-data) leer, el resto de clientes nada
+# El 2 delante es el bit SGID: lo que el cliente suba hereda el grupo www-data
 chown -R $usuario:www-data $WEB/$dominio
-chmod 750 $WEB/$dominio
+chmod 2750 $WEB/$dominio
 chmod 640 $WEB/$dominio/index.html
 
 # PENDIENTE (Aplicaciones Web): crear el virtual host de Apache

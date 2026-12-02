@@ -1,0 +1,222 @@
+# Manual del administrador – Dominia
+
+**Proyecto Intermodular** © 2026 Diego Borgia, Thirza Pardo Figueroa, Salvador Cutillas – [CC BY-NC-SA 4.0](../LICENSE.md)
+
+Este manual explica cómo se administra el servidor de hosting de Dominia: dónde está cada cosa, qué hace cada script y cómo se usa. Todos los scripts están en Bash y se ejecutan en la máquina **hosting** (Debian 13).
+
+## 1. Estructura de carpetas
+
+```
+/opt/dominia/
+├── scripts/      los scripts de administración
+├── plantillas/   index.html que recibe cada cliente nuevo
+├── datos/        clientes.txt (registro de clientes)
+├── logs/         dominia.log (acciones) y monitor.log (comprobaciones)
+└── backups/      copias de seguridad (solo root: permisos 700)
+
+/var/www/<dominio>/   la web de cada cliente (también es su carpeta personal)
+/etc/cron.d/dominia   tareas programadas
+```
+
+## 2. El registro de clientes
+
+`/opt/dominia/datos/clientes.txt` tiene una línea por cliente, con los campos separados por `:` como en `/etc/passwd`:
+
+```
+dominio:usuario:plan:fecha_alta:estado
+floristeria-rosa.tfc:floristeria-rosa:pro:02-12-2026:activo
+```
+
+| Campo | Valores |
+|---|---|
+| dominio | nombre terminado en `.tfc`, solo minúsculas, números y guiones |
+| usuario | el dominio sin `.tfc` |
+| plan | `basico` (100 MB), `pro` (500 MB), `empresa` (2048 MB) |
+| fecha_alta | `dd-mm-aaaa` |
+| estado | `activo` o `suspendido` |
+
+Consultas útiles con tuberías:
+
+```bash
+cut -d: -f3 /opt/dominia/datos/clientes.txt | sort | uniq -c   # clientes por plan
+wc -l < /opt/dominia/datos/clientes.txt                         # número de clientes
+grep ":suspendido$" /opt/dominia/datos/clientes.txt             # clientes suspendidos
+```
+
+## 3. Usuarios, grupos y permisos
+
+- Cada cliente es un **usuario de Linux** del grupo **`clientes`**, y su carpeta personal es su carpeta web.
+- La carpeta web es de `usuario:www-data` con permisos **`2750`** (`drwxr-s---`):
+
+| Quién | Permisos | Por qué |
+|---|---|---|
+| El cliente (propietario) | `rwx` (7) | sube y modifica su web |
+| Apache (grupo `www-data`) | `r-x` (5) | lee la web para servirla |
+| Los demás, incluidos otros clientes | `---` (0) | cada cliente está aislado |
+| Bit **SGID** (el 2 delante) | `s` en el grupo | todo lo que suba el cliente hereda el grupo `www-data`, así Apache puede leerlo |
+
+- Un cliente **suspendido** tiene `2700`: Apache ya no puede leer su web y su contraseña está bloqueada (`usermod -L`).
+
+Comprobación del aislamiento:
+
+```bash
+sudo -u floristeria-rosa ls /var/www/talleres-garcia.tfc   # Permiso denegado
+sudo -u www-data cat /var/www/floristeria-rosa.tfc/index.html   # funciona
+```
+
+## 4. Scripts
+
+Todos se ejecutan como root desde `/opt/dominia/scripts` y apuntan lo que hacen en `logs/dominia.log`.
+
+### alta_cliente.sh – dar de alta un cliente
+
+```bash
+sudo ./alta_cliente.sh panaderia-lola.tfc basico
+```
+
+1. Comprueba: root, número de argumentos, formato del dominio (`grep`), plan (`case`), que el cliente no exista.
+2. Crea el usuario (`useradd -g clientes -d /var/www/<dominio>`).
+3. Crea la carpeta, copia la plantilla cambiando `DOMINIO` por el dominio (`sed`), y aplica `chown` y `chmod 2750`.
+4. Añade la línea a `clientes.txt` (`>>`) y pide la contraseña del cliente (`passwd`).
+
+### baja_cliente.sh – dar de baja un cliente
+
+```bash
+sudo ./baja_cliente.sh panaderia-lola.tfc
+```
+
+Pide confirmación (`read`, s/n). Cierra los procesos del cliente (`pkill -u`), borra el usuario (`userdel`) y su carpeta (`rm -r`), y quita su línea del registro (`grep -v`). **No se puede deshacer**, salvo restaurando una copia.
+
+### suspender_cliente.sh – suspender o reactivar
+
+```bash
+sudo ./suspender_cliente.sh panaderia-lola.tfc suspender
+sudo ./suspender_cliente.sh panaderia-lola.tfc reactivar
+```
+
+| | Suspender | Reactivar |
+|---|---|---|
+| Contraseña | `usermod -L` (bloqueada) | `usermod -U` |
+| Sesiones abiertas | `pkill -u` | – |
+| Carpeta web | `chmod 2700` | `chmod 2750` |
+| Registro | `suspendido` | `activo` |
+
+### info_sistema.sh – información del servidor
+
+```bash
+sudo ./info_sistema.sh
+```
+
+Menú (`while` + `case`) con: particiones (`df -h`), memoria (`free -h`), procesos que más CPU usan (`ps`), tiempo encendido (`uptime`), versión (`uname -a`), usuarios conectados (`who`), resumen de clientes y espacio por cliente (`du -sh`, necesita sudo).
+
+### backup.sh – copias de seguridad
+
+```bash
+sudo ./backup.sh completa      # todo
+sudo ./backup.sh incremental   # solo lo modificado en las últimas 24 h
+```
+
+- Copia `/var/www` y las carpetas `datos`, `plantillas` y `scripts` de Dominia.
+- Nombre con fecha: `completa_20261202_0300.tar.gz` (`date +%Y%m%d_%H%M`).
+- La incremental busca los archivos con `find -mtime 0` y los empaqueta con `tar -T`.
+- Se ejecuta con `nice -n 19` (prioridad mínima) para no ralentizar las webs.
+- Las copias quedan con permisos `600` dentro de una carpeta `700`: solo root puede leerlas.
+- **Rotación:** borra las copias de más de 7 días (`find -mtime +7 -exec rm {} \;`).
+
+### restaurar.sh – recuperar una copia
+
+```bash
+sudo ./restaurar.sh                                                     # lista las copias
+sudo ./restaurar.sh completa_20261202_0300.tar.gz                       # restaura todo
+sudo ./restaurar.sh completa_20261202_0300.tar.gz floristeria-rosa.tfc  # solo una web
+```
+
+Pide confirmación antes de sobrescribir. Restaura con dueños y permisos originales.
+
+**Recuperación tras un desastre:** restaurar la última copia completa y después, en orden de fecha, todas las incrementales posteriores.
+
+**Cliente dado de baja por error:** primero `alta_cliente.sh` con el mismo dominio y plan, después `restaurar.sh <copia> <dominio>`.
+
+### monitor.sh – vigilar las webs
+
+```bash
+sudo ./monitor.sh                 # una comprobación
+sudo ./monitor.sh bucle 30 &      # cada 30 segundos, en segundo plano
+tail -f /opt/dominia/logs/monitor.log   # ver el log en directo (Ctrl+C para salir)
+```
+
+Para cada cliente comprueba que existe la carpeta, que `index.html` no está vacío (`test -s`), el propietario y los permisos (`stat`), según esté activo o suspendido. También avisa si el disco pasa del 80 % (`df`) y, cuando esté instalado, si Apache está parado.
+
+### espacio.sh – espacio usado por plan
+
+```bash
+sudo ./espacio.sh
+```
+
+Calcula con `du -sm` lo que ocupa cada cliente y el porcentaje sobre su plan (`$(( ))`). Marca **AVISO** a partir del 80 % y **EXCEDIDO** a partir del 100 %, y lo apunta en `dominia.log`.
+
+## 5. Procesos: control del monitor
+
+El modo `bucle` del monitor sirve para practicar el control de procesos. Lo más cómodo es abrir una sesión de root con `sudo -i`, porque si se lanza con `sudo ... &` el proceso `sudo` también se queda parado al pausar el monitor.
+
+```bash
+sudo -i
+cd /opt/dominia/scripts
+./monitor.sh bucle 10 &          # en segundo plano; muestra el PID
+jobs -l                          # trabajos de esta terminal
+ps -o pid,ppid,stat,ni,cmd -C monitor.sh
+kill -19 <PID>                   # SIGSTOP: pausar (STAT = T)
+kill -18 <PID>                   # SIGCONT: continuar (STAT = S)
+renice -n 10 -p <PID>            # bajar su prioridad (NI = 10)
+fg                               # traerlo al primer plano; Ctrl+Z lo para; bg lo devuelve al fondo
+kill -15 <PID>                   # SIGTERM: terminar
+```
+
+## 6. Tareas programadas (cron)
+
+El archivo `/etc/cron.d/dominia` (copia de `config/dominia.cron` del repositorio) programa:
+
+| Cuándo | Qué |
+|---|---|
+| Domingos a las 3:00 | `backup.sh completa` |
+| Lunes a sábado a las 3:00 | `backup.sh incremental` |
+| Cada 5 minutos | `monitor.sh` |
+| Todos los días a las 8:00 | `espacio.sh` |
+
+Instalación:
+
+```bash
+sudo cp dominia.cron /etc/cron.d/dominia
+sudo chmod 644 /etc/cron.d/dominia
+```
+
+Para comprobar que se ejecuta: `tail /opt/dominia/logs/monitor.log` (una línea RESUMEN cada 5 minutos) o `journalctl -u cron`.
+
+## 7. Logs
+
+| Archivo | Qué guarda |
+|---|---|
+| `logs/dominia.log` | altas, bajas, suspensiones, copias, restauraciones y avisos de espacio |
+| `logs/monitor.log` | cada comprobación del monitor (OK / ERROR / RESUMEN) |
+
+```bash
+tail -20 /opt/dominia/logs/dominia.log
+grep ERROR /opt/dominia/logs/monitor.log
+```
+
+## 8. Instalar los scripts en un servidor nuevo
+
+Desde el PC (PowerShell, en la carpeta del proyecto):
+
+```powershell
+scp -P 2222 -r scripts plantillas config diego@127.0.0.1:~
+```
+
+En el servidor:
+
+```bash
+sudo mkdir -p /opt/dominia/{scripts,plantillas,datos,logs,backups}
+sudo cp -r ~/scripts ~/plantillas /opt/dominia/
+sudo chmod +x /opt/dominia/scripts/*.sh
+sudo cp ~/config/dominia.cron /etc/cron.d/dominia
+```

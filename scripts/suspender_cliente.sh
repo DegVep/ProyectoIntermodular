@@ -5,6 +5,7 @@
 #
 # Suspende o reactiva un cliente (por ejemplo, si no paga) sin borrar nada.
 # Suspender: bloquea su usuario y quita a Apache el permiso de leer su web.
+# Los permisos llevan el 2 delante (bit SGID), igual que en alta_cliente.sh.
 # Uso:     sudo ./suspender_cliente.sh dominio suspender|reactivar
 # Ejemplo: sudo ./suspender_cliente.sh floristeria-rosa.tfc suspender
 
@@ -60,7 +61,7 @@ case $accion in
         fi
         usermod -L $usuario               # bloquea la contraseña: no puede entrar
         pkill -u $usuario                 # cierra las sesiones que tenga abiertas
-        chmod 700 $WEB/$dominio           # el grupo www-data (Apache) ya no puede leer
+        chmod 2700 $WEB/$dominio          # el grupo www-data (Apache) ya no puede leer
         nuevo=suspendido
         ;;
     reactivar)
@@ -70,7 +71,7 @@ case $accion in
             exit 0
         fi
         usermod -U $usuario               # desbloquea la contraseña
-        chmod 750 $WEB/$dominio           # Apache vuelve a poder leer
+        chmod 2750 $WEB/$dominio          # Apache vuelve a poder leer
         nuevo=activo
         ;;
     *)

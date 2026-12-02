@@ -43,7 +43,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `AW-U1` Instalar Apache2 y crear 2 virtual hosts **a mano**
 - [ ] `AW-U1` Páginas de error personalizadas (404, 500)
 - [x] `SO` Usuarios y grupos por cliente; `chmod 750` en `/var/www/<dominio>`
-- [ ] `SO` Cuotas de disco por usuario
+- [x] `SO` Cuotas de disco por usuario: `espacio.sh` (límite por plan con `du`, sin el paquete quota)
 - [x] `SR-T5` SSH para administración con claves pública/privada
 - [ ] `SR-T5` SFTP enjaulado (chroot) para que cada cliente suba su web
 - [ ] `SR-T5` Captura Wireshark: contraseña visible con Telnet vs cifrada con SSH (justifica no usar FTP/Telnet)
@@ -95,10 +95,11 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] `SI` `SO` Copia **completa** semanal + **incremental** diaria (`tar` + `date +%Y%m%d` en el nombre)
 - [ ] `SI` Copias guardadas en otra VM (otra "ubicación"), enviadas por SSH (`scp`/`rsync`)
 - [x] `SO` Rotación: borrar copias de más de 7 días (`find -mtime +7 -exec rm {} \;`)
-- [ ] `SO` Programar copias y monitor (cron o systemd timer)
+- [x] `SO` Programar copias, monitor y espacio con cron (`config/dominia.cron` → `/etc/cron.d/dominia`)
 - [x] `SO` Script de restauración y prueba real de restaurar
-- [ ] `SO` `PY` Monitor: comprobar cada web de `clientes.txt`, guardar log (`>>`), ver con `tail -f`
-- [ ] Aviso al pasar el 80 % de cuota
+- [x] `SO` Monitor (`monitor.sh`): comprobar cada web de `clientes.txt`, guardar log (`>>`), ver con `tail -f`, modo bucle en segundo plano (`kill -19/-18/-15`, `renice`)
+- [ ] `PY` Monitor: comprobar además que cada web responde por HTTP cuando esté Apache
+- [x] Aviso al pasar el 80 % de cuota (`espacio.sh`)
 
 ## Fase 6 – Seguridad
 - [ ] `SI` RAID 1 (mdadm) en la VM de hosting con 2 discos virtuales; simular fallo de un disco y reconstruir
@@ -106,7 +107,7 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] `SI` Cálculo del SAI para el CPD: potencia eficaz, factor de potencia, +20 % margen, autonomía en minutos
 - [ ] `SI` Plan de seguridad física del CPD: ubicación, temperatura (15–25 ºC), humedad (45–55 %), extintores CO₂, control de acceso
 - [ ] `SI` Tabla de amenazas y medidas (confidencialidad, integridad, disponibilidad)
-- [ ] `SI` `SO` Control de accesos: permisos por usuario/grupo, cada cliente aislado
+- [x] `SI` `SO` Control de accesos: permisos por usuario/grupo, cada cliente aislado (`2750` con SGID, probado con `sudo -u`)
 - [ ] `SI` Política de contraseñas para clientes y administradores
 - [ ] `SI` Firewall: solo 80, 443, 22 (y 22 solo desde la red de administración)
 - [ ] `SI` fail2ban contra fuerza bruta en SSH/SFTP
@@ -118,7 +119,8 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [ ] Tabla de IPs, puertos y servicios
 - [ ] Tabla de cobertura del temario (qué tema se usa dónde)
 - [ ] Manual de instalación (cómo montar cada VM)
-- [ ] Manual de usuario (cliente y administrador)
+- [x] Manual del administrador (`docs/manual_administrador.md`)
+- [ ] Manual de usuario (cliente)
 - [ ] Memoria del proyecto con capturas
 - [ ] Presentación
 
