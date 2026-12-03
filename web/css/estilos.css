@@ -1156,6 +1156,69 @@ ul.tarjeta li + li {
     color: #8a9bb5;
 }
 
+/* ---------- Cuentas (páginas de cgi-bin/cuenta.py) ---------- */
+
+.acceso {
+    max-width: 28rem;
+    margin: 0 auto;
+}
+
+.aviso {
+    background-color: #fdecec;
+    color: #991b1b;
+    border: 1px solid #f5c2c2;
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.2rem;
+}
+
+.aviso ul {
+    margin: 0.5rem 0 0 0;
+}
+
+.aviso a {
+    color: #991b1b;
+    text-decoration: underline;
+}
+
+.panel h2 {
+    font-size: 1.25rem;
+}
+
+.panel p {
+    margin-bottom: 0.6rem;
+}
+
+.panel .dato {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--azul-noche);
+    overflow-wrap: anywhere;   /* los correos y dominios largos no se salen de la tarjeta */
+}
+
+.estado {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+}
+
+.estado-activo {
+    background-color: var(--verde-claro);
+    color: #15803d;
+}
+
+.estado-pendiente {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.estado-suspendido {
+    background-color: #fdecec;
+    color: var(--rojo);
+}
+
 /* ---------- Aparecer al bajar (con js/dominia.js) ---------- */
 
 /* Las tarjetas aparecen una detrás de otra al cargar */

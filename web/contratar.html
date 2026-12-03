@@ -22,6 +22,7 @@
                 <a href="planes.html">Planes</a>
                 <a href="faq.html">Ayuda</a>
                 <a href="mapa.html">Mapa del sitio</a>
+                <a href="cgi-bin/cuenta.py?accion=panel">Mi cuenta</a>
                 <a class="boton boton-pequeno" href="contratar.html">Contratar</a>
             </nav>
         </div>
@@ -33,17 +34,18 @@
             <div class="container">
                 <p class="migas"><a href="index.html">Inicio</a> / Contratar</p>
                 <h1>Contrata tu alojamiento</h1>
-                <p>Rellena el formulario y te enviaremos los datos de acceso a tu correo.
-                   Los campos marcados con * son obligatorios.</p>
+                <p>Rellena el formulario para crear tu cuenta y solicitar tu web.
+                   Los campos marcados con * son obligatorios.
+                   ¿Ya tienes cuenta? <a href="cgi-bin/cuenta.py?accion=entrar">Entra aquí</a>.</p>
             </div>
         </section>
 
         <section class="seccion">
             <div class="container formulario">
 
-                <!-- Sin programa en el servidor que procese los datos: el formulario lleva a la página de gracias.
-                     En un servicio real, action apuntaría a un programa (PHP, Python...) y la conexión iría por HTTPS. -->
-                <form class="tarjeta" id="form-contratar" action="gracias.html" method="post">
+                <!-- Los datos los recibe cgi-bin/cuenta.py (Python, CGI): crea la cuenta con la contraseña
+                     en hash y abre la sesión. En un servicio real la conexión iría por HTTPS. -->
+                <form class="tarjeta" id="form-contratar" action="cgi-bin/cuenta.py?accion=registro" method="post">
 
                     <div class="bloque-formulario">
                         <h2>1. Tus datos</h2>

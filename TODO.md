@@ -92,6 +92,10 @@ Cada tarea lleva una etiqueta con el tema del temario que demuestra:
 - [x] `AW-U2` Plantilla de bienvenida que recibe cada cliente nuevo
 - [x] `AW-U2` Página "servicio suspendido"
 - [ ] `PY` `AW-U2` Página `estado.html` generada por el monitor: tabla con el estado de cada web
+- [x] `PY` `AW-U1` `SI` Cuentas de clientes (`cgi-bin/cuenta.py`, Python CGI): registro desde el formulario, entrar/salir con sesión por cookie, panel «Mi cuenta» con el estado de la web leído de `clientes.txt`
+- [x] `SI` Contraseñas con sal aleatoria y hash `scrypt` (nunca en claro), comparación con `hmac.compare_digest`, ficheros solo para `www-data` (600)
+- [x] `PY` Autopruebas de `cuenta.py` (`--prueba`) y prueba completa con `curl` en la VM
+- [ ] `SR` `SI` HTTPS para que la contraseña no viaje en claro (y cookie con `Secure`)
 
 ## Fase 5 – Mantenimiento y copias de seguridad
 - [ ] `SI` Redactar la política de copias: qué, frecuencia, medio, cómo (comprimidas, cifradas), dónde

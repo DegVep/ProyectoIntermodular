@@ -10,12 +10,14 @@ Este manual explica cómo se administra el servidor de hosting de Dominia: dónd
 /opt/dominia/
 ├── scripts/      los scripts de administración
 ├── plantillas/   index.html que recibe cada cliente nuevo
-├── datos/        clientes.txt (registro de clientes)
+├── web/          web pública (se copia a /var/www/dominia/web)
+├── cgi-bin/      cuenta.py, cuentas de clientes (se copia a /var/www/dominia/cgi-bin)
+├── datos/        clientes.txt (registro de clientes) y cuentas/ (cuentas de la web, solo www-data)
 ├── logs/         dominia.log (acciones) y monitor.log (comprobaciones)
 └── backups/      copias de seguridad (solo root: permisos 700)
 
 /var/www/<dominio>/   la web de cada cliente (también es su carpeta personal)
-/var/www/dominia/     páginas comunes: errores/ (403, 404, 500), suspendido/ y web/ (web pública de Dominia)
+/var/www/dominia/     páginas comunes: errores/ (403, 404, 500), suspendido/, web/ (web pública de Dominia) y cgi-bin/
 
 /etc/apache2/sites-available/<dominio>.conf   virtual host de cada cliente
 /etc/apache2/conf-available/dominia.conf      configuración común de Apache
@@ -120,7 +122,9 @@ Se ejecuta una vez después de instalar Apache (y se puede repetir sin problema)
    - `ErrorDocument`: páginas de error propias para todas las webs;
    - `Options -Indexes`: si falta `index.html` se ve un 403, no la lista de archivos;
    - no se sirven archivos ocultos (`.bash_history`, `.profile`…), porque la carpeta web también es la carpeta personal del cliente.
-3. Crea el virtual host de cada cliente de `clientes.txt` (normal o suspendido según su estado).
+3. Prepara las cuentas de clientes (apartado 9): copia `cgi-bin/cuenta.py`, activa el módulo CGI (`a2enmod cgid`), quita la carpeta `/cgi-bin/` que Debian pone en todas las webs (`a2disconf serve-cgi-bin`) y crea `datos/cuentas` para `www-data` con permisos `700`.
+4. Crea el virtual host de cada cliente de `clientes.txt` (normal o suspendido según su estado).
+5. Comprueba la configuración y **reinicia** Apache (`restart`, no `reload`: el proceso auxiliar de CGI solo arranca al reiniciar).
 
 **Cómo funcionan los virtual hosts:** todas las webs están en la misma IP y el mismo puerto (80). El navegador manda en la petición HTTP el nombre que ha escrito (cabecera `Host`) y Apache busca el virtual host con ese `ServerName` o `ServerAlias` para saber qué carpeta servir. Se puede probar sin DNS indicando el nombre a mano:
 
@@ -246,17 +250,56 @@ grep ERROR /opt/dominia/logs/monitor.log
 Desde el PC (PowerShell, en la carpeta del proyecto):
 
 ```powershell
-scp -P 2222 -r scripts plantillas web diego@127.0.0.1:~
+scp -P 2222 -r scripts plantillas web cgi-bin diego@127.0.0.1:~
 ```
 
 En el servidor:
 
 ```bash
 sudo mkdir -p /opt/dominia/{scripts,plantillas,datos,logs,backups}
-sudo cp -r ~/scripts ~/plantillas ~/web /opt/dominia/
+sudo cp -r ~/scripts ~/plantillas ~/web ~/cgi-bin /opt/dominia/
 sudo chmod +x /opt/dominia/scripts/*.sh
 sudo apt install apache2
 sudo /opt/dominia/scripts/instalar_apache.sh
 ```
 
 Y lanzar las tareas programadas como se explica en el apartado 6.
+
+## 9. Cuentas de clientes (cuenta.py)
+
+Los clientes tienen una cuenta en la web con su correo y su contraseña. La gestiona `cuenta.py`, un programa en **Python** que Apache ejecuta como **CGI**: en cada petición le pasa los datos del formulario y envía al navegador la página que el programa escribe. Solo usa la biblioteca estándar de Python y solo funciona en la web de Dominia (`ScriptAlias /cgi-bin/` en `000-dominia.conf`); las webs de los clientes no pueden ejecutar programas.
+
+| Dirección | Qué hace |
+|---|---|
+| `contratar.html` → `cuenta.py?accion=registro` | valida el formulario, crea la cuenta y abre la sesión |
+| `cuenta.py?accion=entrar` | formulario de acceso; comprueba correo y contraseña |
+| `cuenta.py?accion=panel` | **Mi cuenta**: dominio, plan y estado de la web (sin sesión lleva a «entrar») |
+| `cuenta.py?accion=salir` | cierra la sesión |
+
+**Contraseñas.** Nunca se guardan. Para cada cuenta se genera una **sal** aleatoria de 16 bytes y se guarda el **hash scrypt** de la contraseña con esa sal. Al entrar se vuelve a calcular el hash con la contraseña escrita y se compara. Por qué así:
+
+- con un hash no se puede recuperar la contraseña, ni siquiera el administrador;
+- la sal hace que dos clientes con la misma contraseña tengan hashes distintos, y que no sirvan tablas de hashes calculados de antemano;
+- scrypt es lento a propósito: probar millones de contraseñas contra un hash robado costaría muchísimo (un SHA-256 simple se prueba en un instante).
+
+**Ficheros** (en `/opt/dominia/datos/cuentas`, carpeta de `www-data` con permisos `700`, ficheros `600`; entran en las copias de `backup.sh`):
+
+```
+cuentas.txt   correo:sal:hash:nombre:dominio:plan:meses:fecha
+sesiones.txt  token:correo:caducidad
+```
+
+**Sesiones.** Al entrar se crea un token aleatorio de 256 bits que se guarda en `sesiones.txt` y en una cookie del navegador (`HttpOnly`: JavaScript no puede leerla; `SameSite=Lax`: otras webs no pueden usarla para enviar formularios). Caduca a las 2 horas o al cerrar sesión.
+
+**Del registro al alta.** Registrarse no crea la web: queda como solicitud y el panel muestra «En preparación». El administrador hace el alta como siempre:
+
+```bash
+sudo cut -d: -f1,4,5,6 /opt/dominia/datos/cuentas/cuentas.txt   # correo, nombre, dominio, plan
+sudo ./alta_cliente.sh panaderia-lola.tfc pro
+```
+
+En cuanto el dominio aparece en `clientes.txt`, el panel del cliente pasa a «Publicada» (o «Suspendida» si se suspende).
+
+**Pruebas.** `python3 /opt/dominia/cgi-bin/cuenta.py --prueba` comprueba el hash, las validaciones, el registro (sin contraseña en claro, correo o dominio repetidos) y las sesiones, con ficheros temporales.
+
+**Limitación:** la web va por HTTP, así que la contraseña viaja sin cifrar entre el navegador y el servidor. Hay que añadir HTTPS (Servicios en Red); entonces la cookie llevará también la marca `Secure`.
